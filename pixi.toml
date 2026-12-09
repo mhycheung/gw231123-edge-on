@@ -15,6 +15,7 @@ pip = "*"
 
 [pypi-dependencies]
 gwsurrogate = "*"
+sxs = ">=2026.0.0, <2027"
 
 [activation.env]
 PYTHONPATH = "$PIXI_PROJECT_ROOT/src"

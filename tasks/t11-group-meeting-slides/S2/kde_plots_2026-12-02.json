@@ -1,0 +1,13 @@
+{
+ "control": {
+  "isotropic_max_rel_err_below_85deg": 0.024186303810451948,
+  "piled_ratio_0_over_3deg": 1.5933215148003164,
+  "unreflected_ratio_0_over_3deg": 0.795568961519746
+ },
+ "iota_maxL_n": {
+  "0.02": 40,
+  "0.05": 40,
+  "0.1": 40,
+  "0.2": 40
+ }
+}

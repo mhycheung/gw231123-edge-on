@@ -1,0 +1,28 @@
+# Provenance of the t04 S4 outputs (per-event table, summary, histograms, contours,
+# aggregated samples).
+src_commit: 70e81fc          # last commit touching src/ (params, coverage, batch, gwtc)
+environment_lock: pixi.lock
+commands:
+  S1: tasks/t04-gwtc-merger-incl/S1/ (s1_eventlist.py, s1_plan.py, s1_download.sh, s1_inventory.py; see S1/download.md)
+  S2: pixi run python tasks/t04-gwtc-merger-incl/S2/select_samples.py tasks/t04-gwtc-merger-incl/S1/inventory_2026-09-27.csv 2026-09-27
+  S3: >-
+    sbatch --array=0-42 ... --export=ALL,SELECTION=data/t04-gwtc-merger-incl/selection_2026-09-27.npz,CHUNK=4000
+    tasks/t04-gwtc-merger-incl/S2/array.sh   (job 20931461; see S3/run.md)
+  S4: pixi run python tasks/t04-gwtc-merger-incl/S4/aggregate.py
+inputs:
+  - path: data/t04-gwtc-merger-incl/pe
+    sha256: per file in tasks/t04-gwtc-merger-incl/S1/inventory_2026-09-27.csv
+  - path: data/t04-gwtc-merger-incl/selection_2026-09-27.npz
+    sha256: 16a96c43a4ff979c8b5c1cbb39a0dd40359c4e5b37afd964b64ff09d38c9e8b0
+  - path: data/t04-gwtc-merger-incl/chunks/
+    sha256_of_sorted_file_checksums: cb6d120fa80d7c77cdc9c458ecd228cfccb91f565d03fd760ba12736d69ce166
+    note: "cd chunks && sha256sum *.npz | sha256sum"
+  - path: data/t02-posterior-inclination/post_2026-09-25.npz
+    sha256: 652f4959f37329fb4bc8877ec0424308db3c911fb3112363d2a2a5e34f350ce4
+  - path: data/t01-merger-inclination/posterior_samples.h5
+    sha256: f9f4a6394ad836b20165ae02d98639f0bda9ac159616b51eb2cffd37ea0d2fea
+  - path: data/t01-merger-inclination/surrogates/NRSur7dq4v2.h5
+    sha256: 62f3afb2baeb837ea19692ff6ca8737808e336cfbd9881c474147ae133efc9de
+outputs:
+  - path: data/t04-gwtc-merger-incl/samples_2026-09-27.npz
+    sha256: ca4e09f6c2320fef4bc477e3474e702d04db87717db402e2103671541bc64982

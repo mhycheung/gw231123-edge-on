@@ -1,0 +1,48 @@
+/* A figure centred in the area below the title, clear of the bottom 26 px kept for the progress bar. */
+.figs-body {
+  position: absolute;
+  top: 140px;
+  bottom: 36px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.figs-body.figs-full {
+  top: 30px;
+}
+.figs-body.figs-below-p {
+  top: 260px;
+}
+.figs-body img {
+  max-width: 100%;
+  max-height: 100%;
+}
+.figs-pvalue {
+  position: absolute;
+  top: 140px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 80px;
+  font-weight: bold;
+}
+.figs-prange {
+  font-size: 56px;
+  font-weight: normal;
+}
+.figs-equation {
+  position: absolute;
+  top: 125px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 40px;
+}
+.figs-equation .katex-display {
+  margin: 0;
+}
+.figs-body.figs-below-eq {
+  top: 265px;
+}

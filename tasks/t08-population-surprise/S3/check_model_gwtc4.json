@@ -1,0 +1,33 @@
+{
+ "mass_1": {
+  "max": 0.1947839382132417,
+  "median": 6.794896196038458e-05,
+  "frac_above_1e-2": 0.03
+ },
+ "mass_1_above_30": {
+  "max": 0.00037992786373286513,
+  "median": 2.455725483740956e-06,
+  "frac_above_1e-2": 0.0
+ },
+ "mass_ratio": {
+  "max": 0.22680617400991143,
+  "median": 0.0008045487157717357,
+  "frac_above_1e-2": 0.12
+ },
+ "a_1": {
+  "max": 1.5543122344752192e-15,
+  "median": 8.881784197001252e-16,
+  "frac_above_1e-2": 0.0
+ },
+ "cos_tilt_1": {
+  "max": 2.398790328594913e-07,
+  "median": 1.2525875725533098e-08,
+  "frac_above_1e-2": 0.0
+ },
+ "redshift": {
+  "max": 8.881784197001254e-16,
+  "median": 7.771561172376096e-16,
+  "frac_above_1e-2": 0.0
+ },
+ "note": "max relative error of normalised marginals where grid > 1e-3 max; redshift: spread of log ratio of the grid R(z) to (1+z)^lamb"
+}

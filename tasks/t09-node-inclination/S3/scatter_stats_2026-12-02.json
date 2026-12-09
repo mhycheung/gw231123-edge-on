@@ -1,0 +1,26 @@
+{
+ "prior_NRSur7dq4": {
+  "n": 5000,
+  "corr_Q_node": 0.5061924062825426,
+  "corr_Q_plane": 0.9985825199421533,
+  "median_abs_Q_minus_plane": 0.49866393327072744,
+  "frac_node_below_plane_by_1deg": 0.008,
+  "P20": {
+   "theta_Q0": 0.3324,
+   "theta_node0": 0.0614,
+   "theta_plane0": 0.3336
+  }
+ },
+ "post_NRSur7dq4": {
+  "n": 18185,
+  "corr_Q_node": 0.3547678792646856,
+  "corr_Q_plane": 0.9982672551698687,
+  "median_abs_Q_minus_plane": 0.5360754993448715,
+  "frac_node_below_plane_by_1deg": 0.006213912565301073,
+  "P20": {
+   "theta_Q0": 0.8014297497937861,
+   "theta_node0": 0.48468518009348366,
+   "theta_plane0": 0.8207863623865823
+  }
+ }
+}

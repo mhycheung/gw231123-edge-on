@@ -1,0 +1,26 @@
+.gw231123-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  cursor: grab;
+  touch-action: none;
+}
+.gw231123-canvas.gw231123-grabbing { cursor: grabbing; }
+.gw231123-trace-label {
+  position: absolute;
+  left: 1310px;
+  pointer-events: none;
+}
+
+/* Event name, bottom right, clear of the bottom 26 px kept for the progress bar. */
+.gw231123-event {
+  position: absolute;
+  right: 50px;
+  bottom: 30px;
+  font-size: 90px;
+  line-height: 1;
+  font-weight: bold;
+  pointer-events: none;
+}

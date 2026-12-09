@@ -1,0 +1,37 @@
+{
+ "mass_1": {
+  "ks_p_ours_vs_lvk": 1.1700249507283086e-51,
+  "ks_p_unweighted_vs_lvk": 9.256405968225516e-51,
+  "median_ours": 127.42220196579686,
+  "median_lvk": 130.7380744542938,
+  "median_unweighted": 127.83959577157059
+ },
+ "mass_ratio": {
+  "ks_p_ours_vs_lvk": 0.00018159815868384348,
+  "ks_p_unweighted_vs_lvk": 2.1905655611017495e-173,
+  "median_ours": 0.8944023749110017,
+  "median_lvk": 0.9033002783666046,
+  "median_unweighted": 0.8453491060262179
+ },
+ "a_1": {
+  "ks_p_ours_vs_lvk": 1.2991338864345534e-18,
+  "ks_p_unweighted_vs_lvk": 0.0,
+  "median_ours": 0.7723521809313552,
+  "median_lvk": 0.7442037586237302,
+  "median_unweighted": 0.903169438121425
+ },
+ "cos_tilt_1": {
+  "ks_p_ours_vs_lvk": 6.894501042234376e-20,
+  "ks_p_unweighted_vs_lvk": 2.7959521563233832e-269,
+  "median_ours": 0.4692984962107936,
+  "median_lvk": 0.3086791358699823,
+  "median_unweighted": 0.6726037515329006
+ },
+ "redshift": {
+  "ks_p_ours_vs_lvk": 1.4799403543878007e-37,
+  "ks_p_unweighted_vs_lvk": 0.0,
+  "median_ours": 0.24606535940895258,
+  "median_lvk": 0.21103949665345417,
+  "median_unweighted": 0.3433759084711097
+ }
+}

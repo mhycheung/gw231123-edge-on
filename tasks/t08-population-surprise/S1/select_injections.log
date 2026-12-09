@@ -1,0 +1,6 @@
+attrs: {'gps_end': np.int64(1422403072), 'gps_start': np.int64(1366933504), 'num_accepted': np.int64(8827136), 'total_analysis_time': np.float64(52962816.0), 'total_generated': np.int64(870454872)} searches: ['cwb-bbh', 'pycbc', 'gstlal', 'mbta']
+recorded 2959534, found 986829, found with M_src >= 60.0: 711541
+missing fields: []
+approximants among selected: {np.str_('IMRPhenomXPHM'): np.int64(711541)}
+fref among selected: {np.float64(16.0): np.int64(711541)}
+wrote data/t08-population-surprise/S1

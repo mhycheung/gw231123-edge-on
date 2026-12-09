@@ -7,6 +7,11 @@ established, not the plots and numbers of debugging runs. Each result has its ow
 here, `<result-id>.md`, with a `type: result` header (fields: `tasks/README.md`). This page
 is generated from those headers. What each result rests on, across the project: [the claims graph](../../../map/claims.md).
 
+The part of the claims graph around this task's results: what they rest on and what
+uses them.
+
+![Claims graph of this task](claims.svg)
+
 ## r-t03-edge-on-metric-volume: Edge-on orientations at merger have about 18 times more distinguishable waveforms per unit prior probability near GW231123 (median ratio); the ratio does not rise with $\chi_p$, though $s$ itself does
 
 *value · done · unverified*

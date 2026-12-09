@@ -1,0 +1,202 @@
+{
+ "reference": "band medoid",
+ "inner_product": "white, Tukey(0.2) on (-400.0, 200.0) ms, H1+L1",
+ "bands_abs_cos": [
+  0.0,
+  0.2,
+  0.4,
+  0.6000000000000001,
+  0.8,
+  1.0
+ ],
+ "neg": [
+  {
+   "band_abs_cos": [
+    0.0,
+    0.2
+   ],
+   "band_deg_signed": [
+    -11.536959032815489,
+    0.0
+   ],
+   "reference_index": 47,
+   "mismatch_median": 0.06883694244257693,
+   "mismatch_q10_q90": [
+    0.0036595594465170466,
+    0.11287133886470563
+   ],
+   "mismatch_max": 0.15680421389399235,
+   "pairwise_mismatch_median": 0.08575204065848391,
+   "ml_mismatch_to_reference": 0.10992793299004211,
+   "ml_rank_among_draws": 53
+  },
+  {
+   "band_abs_cos": [
+    0.2,
+    0.4
+   ],
+   "band_deg_signed": [
+    -23.578178478201835,
+    -11.536959032815489
+   ],
+   "reference_index": 38,
+   "mismatch_median": 0.03184287068841296,
+   "mismatch_q10_q90": [
+    0.005157994618643547,
+    0.08177904604972079
+   ],
+   "mismatch_max": 0.09074620293827385,
+   "pairwise_mismatch_median": 0.06058249584954262
+  },
+  {
+   "band_abs_cos": [
+    0.4,
+    0.6000000000000001
+   ],
+   "band_deg_signed": [
+    -36.86989764584403,
+    -23.578178478201835
+   ],
+   "reference_index": 57,
+   "mismatch_median": 0.028576422789921174,
+   "mismatch_q10_q90": [
+    0.0019932876723515627,
+    0.057074574734586894
+   ],
+   "mismatch_max": 0.06317299395050902,
+   "pairwise_mismatch_median": 0.04024257045053681
+  },
+  {
+   "band_abs_cos": [
+    0.6000000000000001,
+    0.8
+   ],
+   "band_deg_signed": [
+    -53.13010235415599,
+    -36.86989764584403
+   ],
+   "reference_index": 52,
+   "mismatch_median": 0.01520901161950139,
+   "mismatch_q10_q90": [
+    0.0015911406914952298,
+    0.0317845939644011
+   ],
+   "mismatch_max": 0.03818954453564638,
+   "pairwise_mismatch_median": 0.022046854021434414
+  },
+  {
+   "band_abs_cos": [
+    0.8,
+    1.0
+   ],
+   "band_deg_signed": [
+    -90.0,
+    -53.13010235415599
+   ],
+   "reference_index": 50,
+   "mismatch_median": 0.004332943072250517,
+   "mismatch_q10_q90": [
+    0.0014722280222192244,
+    0.006464377005094735
+   ],
+   "mismatch_max": 0.008567118222598369,
+   "pairwise_mismatch_median": 0.0061093088697488085
+  }
+ ],
+ "control": [
+  0.9999999999999911,
+  37.25
+ ],
+ "pos": [
+  {
+   "band_abs_cos": [
+    0.0,
+    0.2
+   ],
+   "band_deg_signed": [
+    0.0,
+    11.536959032815489
+   ],
+   "reference_index": 42,
+   "mismatch_median": 0.09723443800415821,
+   "mismatch_q10_q90": [
+    0.04505052613186592,
+    0.20353638671719806
+   ],
+   "mismatch_max": 0.23411947205096972,
+   "pairwise_mismatch_median": 0.15476229454469792
+  },
+  {
+   "band_abs_cos": [
+    0.2,
+    0.4
+   ],
+   "band_deg_signed": [
+    11.536959032815489,
+    23.578178478201835
+   ],
+   "reference_index": 18,
+   "mismatch_median": 0.11752347939030094,
+   "mismatch_q10_q90": [
+    0.036331995415977314,
+    0.14827992422470343
+   ],
+   "mismatch_max": 0.211504591667932,
+   "pairwise_mismatch_median": 0.14854969254481404
+  },
+  {
+   "band_abs_cos": [
+    0.4,
+    0.6000000000000001
+   ],
+   "band_deg_signed": [
+    23.578178478201835,
+    36.86989764584403
+   ],
+   "reference_index": 39,
+   "mismatch_median": 0.06506598646523187,
+   "mismatch_q10_q90": [
+    0.0016423245852657533,
+    0.09166260471095583
+   ],
+   "mismatch_max": 0.139849899218365,
+   "pairwise_mismatch_median": 0.06975446199790458
+  },
+  {
+   "band_abs_cos": [
+    0.6000000000000001,
+    0.8
+   ],
+   "band_deg_signed": [
+    36.86989764584403,
+    53.13010235415599
+   ],
+   "reference_index": 52,
+   "mismatch_median": 0.023788849408230395,
+   "mismatch_q10_q90": [
+    0.0018616098004006212,
+    0.035946016197591434
+   ],
+   "mismatch_max": 0.04838939663767994,
+   "pairwise_mismatch_median": 0.027911526683859877
+  },
+  {
+   "band_abs_cos": [
+    0.8,
+    1.0
+   ],
+   "band_deg_signed": [
+    53.13010235415599,
+    90.0
+   ],
+   "reference_index": 50,
+   "mismatch_median": 0.004453911349423578,
+   "mismatch_q10_q90": [
+    0.0011149226392584977,
+    0.007272648192591592
+   ],
+   "mismatch_max": 0.011651369449083848,
+   "pairwise_mismatch_median": 0.006208345001365856
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+event,index,predicted_covered,omega_ref_over_omega0,surrogate_ok,error
+GW230624_113103,2644,True,1.000004,True,
+GW230624_113103,10002,True,1.000010,True,
+GW230820_212515,20861,True,1.000020,True,
+GW190408_181802,8632,True,1.000055,True,
+GW230624_113103,2139,True,1.000070,True,
+GW190413_134308,8084,True,1.000089,True,
+GW190413_134308,15011,True,1.000089,True,
+GW230820_212515,14723,True,1.000108,True,
+GW231108_125142,25021,True,1.000128,True,
+GW230624_113103,25218,True,1.000130,True,
+GW190929_012149,21907,True,1.000131,True,
+GW230624_113103,5195,True,1.000145,True,
+GW190413_134308,13850,True,1.000150,True,
+GW230624_113103,24271,True,1.000160,True,
+GW190805_211137,2950,True,1.000169,True,
+GW190413_134308,22769,True,1.000194,True,
+GW230624_113103,10822,True,1.000198,True,
+GW230820_212515,25139,True,1.000203,True,
+GW230624_113103,7035,True,1.000209,True,
+GW230820_212515,28782,True,1.000225,True,
+GW230624_113103,18964,True,1.000226,True,
+GW230820_212515,27638,True,1.000240,True,
+GW230624_113103,21887,True,1.000272,True,
+GW230624_113103,14427,True,1.000287,True,
+GW230624_113103,4797,True,1.000297,True,
+GW190408_181802,2797,True,1.000304,True,
+GW190620_030421,948,True,1.000312,True,
+GW190620_030421,4172,True,1.000312,True,
+GW190408_181802,6208,True,1.000339,True,
+GW190408_181802,8628,True,1.000339,True,
+GW190408_181802,645,True,1.000352,True,
+GW190413_134308,4463,True,1.000354,True,
+GW230624_113103,4410,True,1.000381,True,
+GW230624_113103,7049,True,1.000388,True,
+GW230624_113103,7982,True,1.000405,True,
+GW190929_012149,14446,True,1.000445,True,
+GW190929_012149,20159,True,1.000445,True,
+GW190929_012149,622,True,1.000454,True,
+GW230624_113103,17088,True,1.000514,True,
+GW230624_113103,17804,True,1.000529,True,
+GW230624_113103,3165,True,1.000535,True,
+GW190929_012149,3201,True,1.000536,True,
+GW230624_113103,17450,True,1.000557,True,
+GW230624_113103,17024,True,1.000559,True,
+GW190929_012149,22030,True,1.000564,True,
+GW230624_113103,12367,True,1.000572,True,
+GW230820_212515,24183,True,1.000582,True,
+GW230624_113103,22473,True,1.000589,True,
+GW230624_113103,7944,True,1.000599,True,
+GW230624_113103,3409,True,1.000627,True,
+GW170104,8828,True,1.000635,True,
+GW230624_113103,20845,True,1.000688,True,
+GW190408_181802,6635,True,1.000768,True,
+GW230820_212515,4967,True,1.000800,True,
+GW190413_134308,17099,True,1.000809,True,
+GW190408_181802,10369,True,1.000818,True,
+GW230820_212515,10470,True,1.000879,True,
+GW190408_181802,6501,True,1.000922,True,
+GW190413_134308,16651,True,1.000930,True,
+GW230820_212515,13540,True,1.000952,True,
+GW190413_134308,19875,True,1.000975,True,
+GW190413_134308,19319,True,1.000981,True,
+GW190413_134308,23472,True,1.000981,True,
+GW190620_030421,2462,True,1.001099,True,
+GW190408_181802,8347,True,1.001118,True,
+GW190413_134308,5015,True,1.001145,True,
+GW190413_134308,14969,True,1.001145,True,
+GW190701_203306,775,True,1.001183,True,
+GW190408_181802,1168,True,1.001193,True,
+GW190929_012149,25688,True,1.001214,True,
+GW190929_012149,17072,True,1.001214,True,
+GW190929_012149,1570,True,1.001214,True,
+GW190929_012149,23004,True,1.001215,True,
+GW190929_012149,23615,True,1.001224,True,
+GW190929_012149,18533,True,1.001224,True,
+GW190929_012149,12369,True,1.001227,True,
+GW190620_030421,4381,True,1.001234,True,
+GW190620_030421,8131,True,1.001234,True,
+GW230820_212515,8322,True,1.001248,True,
+GW230820_212515,9719,True,1.001257,True,
+GW190408_181802,7596,True,1.001258,True,
+GW190620_030421,8701,True,1.001315,True,
+GW230820_212515,21407,True,1.001329,True,
+GW190620_030421,8283,True,1.001348,True,
+GW230820_212515,11497,True,1.001434,True,
+GW190805_211137,80,True,1.001453,True,
+GW240109_050431,29208,True,1.001456,True,
+GW230820_212515,20373,True,1.001465,True,
+GW230820_212515,2727,True,1.001497,True,
+GW190929_012149,3606,True,1.001582,True,
+GW190413_134308,19802,True,1.001589,True,
+GW190413_134308,4970,True,1.001589,True,
+GW190408_181802,6726,True,1.001596,True,
+GW190929_012149,25981,True,1.001609,True,
+GW190929_012149,20849,True,1.001609,True,
+GW190413_134308,13920,True,1.001634,True,
+GW190408_181802,6657,True,1.001647,True,
+GW190408_181802,5233,True,1.001652,True,
+GW230820_212515,4016,True,1.001653,True,
+GW190413_134308,1246,True,1.001670,True,
+GW190413_134308,17428,True,1.001684,True,
+GW190413_134308,18711,True,1.001728,True,
+GW230820_212515,14568,True,1.001735,True,
+GW190620_030421,1763,True,1.001745,True,
+GW230820_212515,3806,True,1.001758,True,
+GW190701_203306,8118,True,1.001783,True,
+GW230820_212515,9486,True,1.001849,True,
+GW190929_012149,862,True,1.001861,True,
+GW190929_012149,28466,True,1.001893,True,
+GW190929_012149,25876,True,1.001893,True,
+GW230820_212515,7439,True,1.001900,True,
+GW190413_134308,22786,True,1.001900,True,
+GW190413_134308,22977,True,1.001900,True,
+GW190413_134308,344,True,1.001900,True,
+GW170104,1494,True,1.001917,True,
+GW190408_181802,9430,True,1.001976,True,
+GW230820_212515,919,True,1.001980,True,
+GW190929_012149,6194,True,1.002007,True,
+GW190413_134308,17888,True,1.002092,True,
+GW190408_181802,6940,True,1.002100,True,
+GW230820_212515,18444,True,1.002124,True,
+GW190413_134308,10958,True,1.002133,True,
+GW190413_134308,8413,True,1.002161,True,
+GW190929_012149,29074,True,1.002185,True,
+GW190408_181802,10348,True,1.002221,True,
+GW190620_030421,438,True,1.002255,True,
+GW190408_181802,4577,True,1.002317,True,
+GW190929_012149,29417,True,1.002365,True,
+GW230820_212515,5287,True,1.002372,True,
+GW190413_134308,6969,True,1.002377,True,
+GW230820_212515,17355,True,1.002390,True,
+GW190929_012149,29583,True,1.002407,True,
+GW190929_012149,23429,True,1.002407,True,
+GW230820_212515,8084,True,1.002418,True,
+GW190408_181802,6682,True,1.002418,True,
+GW190701_203306,18641,True,1.002491,True,
+GW190701_203306,12046,True,1.002491,True,
+GW190701_203306,14326,True,1.002491,True,
+GW190701_203306,18555,True,1.002491,True,
+GW231108_125142,17809,True,1.002604,True,
+GW190408_181802,5727,True,1.002616,True,
+GW190408_181802,8020,True,1.002665,True,
+GW191204_110529,11022,True,1.002724,True,
+GW190929_012149,2512,True,1.002813,True,
+GW190408_181802,2690,True,1.002828,True,
+GW190408_181802,3282,True,1.002828,True,
+GW190701_203306,2664,True,1.002929,True,
+GW190408_181802,5646,True,1.002950,True,
+GW190602_175927,22545,True,1.002957,True,
+GW190408_181802,3875,True,1.002965,True,
+GW231108_125142,6685,True,1.003152,True,
+GW240109_050431,9960,True,1.003164,True,
+GW190805_211137,1799,True,1.003292,True,
+GW190701_203306,8167,True,1.003421,True,
+GW190701_203306,2845,True,1.003544,True,
+GW190805_211137,1881,True,1.003599,True,
+GW231108_125142,15038,True,1.003828,True,
+GW231108_125142,17394,True,1.003900,True,
+GW231108_125142,6061,True,1.003975,True,
+GW190620_030421,807,True,1.004029,True,
+GW190701_203306,7839,True,1.004198,True,
+GW190620_030421,6390,True,1.004302,True,
+GW231108_125142,17389,True,1.004307,True,
+GW240109_050431,15177,True,1.004447,True,
+GW190701_203306,19980,True,1.004454,True,
+GW190701_203306,21177,True,1.004454,True,
+GW190701_203306,12923,True,1.004454,True,
+GW231108_125142,4842,True,1.004681,True,
+GW231108_125142,12562,True,1.004721,True,
+GW240109_050431,24202,True,1.004789,True,
+GW170104,1565,True,1.004945,True,
+GW240109_050431,807,True,1.005157,True,
+GW190701_203306,8495,True,1.005219,True,
+GW190620_030421,5973,True,1.005447,True,
+GW190701_203306,4983,True,1.005584,True,
+GW190602_175927,31294,True,1.005592,True,
+GW190602_175927,27210,True,1.005592,True,
+GW240109_050431,22447,True,1.005631,True,
+GW190805_211137,955,True,1.005758,True,
+GW170104,1187,True,1.005821,True,
+GW240109_050431,23406,True,1.006069,True,
+GW190805_211137,376,True,1.006235,True,
+GW170104,4707,True,1.006238,True,
+GW231108_125142,3917,True,1.006423,True,
+GW190519_153544,4791,True,1.006430,True,
+GW231108_125142,24587,True,1.006609,True,
+GW190701_203306,1268,True,1.006625,True,
+GW231108_125142,5974,True,1.006704,True,
+GW190620_030421,341,True,1.006782,True,
+GW190620_030421,5426,True,1.006827,True,
+GW190701_203306,2523,True,1.006834,True,
+GW231108_125142,26427,True,1.006846,True,
+GW191204_110529,12894,True,1.006876,True,
+GW170104,9489,True,1.006940,True,
+GW190701_203306,4859,True,1.006996,True,
+GW231108_125142,26293,True,1.007002,True,
+GW190701_203306,21508,True,1.007199,True,
+GW190701_203306,17241,True,1.007199,True,
+GW190701_203306,18345,True,1.007199,True,
+GW190620_030421,3423,True,1.007218,True,
+GW190701_203306,13422,True,1.007230,True,
+GW190701_203306,8300,True,1.007277,True,
+GW190701_203306,1834,True,1.007313,True,
+GW240109_050431,22189,True,1.007396,True,
+GW190620_030421,3132,True,1.007404,True,
+GW190805_211137,3640,True,1.007632,True,
+GW190805_211137,5677,True,1.007632,True,
+GW190805_211137,6114,True,1.007632,True,
+GW190805_211137,2343,True,1.007672,True,
+GW190620_030421,3052,True,1.007819,True,
+GW191204_110529,12007,True,1.007849,True,
+GW190701_203306,4731,True,1.007885,True,
+GW231108_125142,15005,True,1.007925,True,
+GW191204_110529,12536,True,1.007931,True,
+GW240109_050431,21890,True,1.007933,True,
+GW170104,12889,True,1.008193,True,
+GW240109_050431,28199,True,1.008291,True,
+GW231108_125142,7883,True,1.008308,True,
+GW190620_030421,1218,True,1.008592,True,
+GW241111_111552,8938,True,1.008625,True,
+GW240109_050431,2366,True,1.008643,True,
+GW231108_125142,3975,True,1.008669,True,
+GW231108_125142,19329,True,1.008709,True,
+GW231108_125142,903,True,1.008711,True,
+GW231108_125142,4496,True,1.008716,True,
+GW231108_125142,19882,True,1.008775,True,
+GW240109_050431,6104,True,1.008933,True,
+GW191204_110529,7744,True,1.008981,True,
+GW190620_030421,2548,True,1.009022,True,
+GW190620_030421,3984,True,1.009103,True,
+GW170104,4579,True,1.009302,True,
+GW170104,1851,True,1.009302,True,
+GW190620_030421,148,True,1.009359,True,
+GW190620_030421,353,True,1.009459,True,
+GW191230_180458,206,True,1.009536,True,
+GW240109_050431,12115,True,1.009548,True,
+GW190805_211137,3867,True,1.009593,True,
+GW190805_211137,5037,True,1.009593,True,
+GW231108_125142,18569,True,1.009650,True,
+GW190620_030421,641,True,1.009711,True,
+GW190620_030421,2618,True,1.009730,True,
+GW190620_030421,2460,True,1.009871,True,
+GW231108_125142,2592,True,1.009887,True,
+GW170104,6516,True,1.009920,True,
+GW231108_125142,15530,True,1.009962,True,
+GW231108_125142,22200,True,1.010190,True,
+GW190805_211137,8,True,1.010640,True,
+GW240109_050431,27820,True,1.010723,True,
+GW190805_211137,992,True,1.010983,True,
+GW190602_175927,11552,True,1.011063,True,
+GW230624_113103,2389,False,0.999991,False,"Got omega_ref = 0.0167 < 0.0167 = omega_0, too small!"
+GW190408_181802,3732,False,0.999935,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW230624_113103,7479,False,0.999920,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190929_012149,25249,False,0.999909,False,"Got omega_ref = 0.0181 < 0.0181 = omega_0, too small!"
+GW230624_113103,13381,False,0.999906,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190408_181802,3762,False,0.999890,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW230624_113103,8615,False,0.999887,False,"Got omega_ref = 0.0188 < 0.0188 = omega_0, too small!"
+GW240109_050431,5014,False,0.999866,False,"Got omega_ref = 0.0156 < 0.0156 = omega_0, too small!"
+GW190408_181802,8589,False,0.999851,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW240109_050431,15970,False,0.999850,False,"Got omega_ref = 0.0162 < 0.0162 = omega_0, too small!"
+GW230820_212515,18079,False,0.999847,False,"Got omega_ref = 0.0176 < 0.0176 = omega_0, too small!"
+GW230624_113103,25463,False,0.999825,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW240109_050431,8657,False,0.999820,False,"Got omega_ref = 0.0169 < 0.0169 = omega_0, too small!"
+GW190701_203306,3443,False,0.999813,False,"Got omega_ref = 0.0171 < 0.0171 = omega_0, too small!"
+GW230624_113103,19754,False,0.999811,False,"Got omega_ref = 0.0170 < 0.0170 = omega_0, too small!"
+GW170104,10387,False,0.999798,False,"Got omega_ref = 0.0161 < 0.0161 = omega_0, too small!"
+GW230624_113103,20965,False,0.999783,False,"Got omega_ref = 0.0167 < 0.0167 = omega_0, too small!"
+GW230820_212515,4667,False,0.999759,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW230820_212515,5997,False,0.999758,False,"Got omega_ref = 0.0179 < 0.0179 = omega_0, too small!"
+GW190701_203306,10275,False,0.999726,False,"Got omega_ref = 0.0168 < 0.0168 = omega_0, too small!"
+GW231108_125142,13796,False,0.999724,False,"Got omega_ref = 0.0155 < 0.0155 = omega_0, too small!"
+GW190929_012149,6542,False,0.999654,False,"Got omega_ref = 0.0187 < 0.0187 = omega_0, too small!"
+GW190929_012149,18840,False,0.999654,False,"Got omega_ref = 0.0187 < 0.0187 = omega_0, too small!"
+GW190413_134308,8744,False,0.999629,False,"Got omega_ref = 0.0178 < 0.0178 = omega_0, too small!"
+GW190408_181802,9781,False,0.999613,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190620_030421,1822,False,0.999609,False,"Got omega_ref = 0.0183 < 0.0183 = omega_0, too small!"
+GW230624_113103,20264,False,0.999609,False,"Got omega_ref = 0.0164 < 0.0164 = omega_0, too small!"
+GW230624_113103,24940,False,0.999607,False,"Got omega_ref = 0.0161 < 0.0161 = omega_0, too small!"
+GW230820_212515,4320,False,0.999605,False,"Got omega_ref = 0.0196 < 0.0196 = omega_0, too small!"
+GW230624_113103,18847,False,0.999594,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190408_181802,4783,False,0.999591,False,"Got omega_ref = 0.0163 < 0.0163 = omega_0, too small!"
+GW190701_203306,4067,False,0.999582,False,"Got omega_ref = 0.0172 < 0.0172 = omega_0, too small!"
+GW190413_134308,9653,False,0.999572,False,"Got omega_ref = 0.0183 < 0.0183 = omega_0, too small!"
+GW230624_113103,4983,False,0.999552,False,"Got omega_ref = 0.0161 < 0.0161 = omega_0, too small!"
+GW230624_113103,18717,False,0.999525,False,"Got omega_ref = 0.0174 < 0.0174 = omega_0, too small!"
+GW230624_113103,26006,False,0.999507,False,"Got omega_ref = 0.0159 < 0.0160 = omega_0, too small!"
+GW230624_113103,447,False,0.999485,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW230820_212515,13584,False,0.999484,False,"Got omega_ref = 0.0190 < 0.0190 = omega_0, too small!"
+GW230820_212515,18059,False,0.999467,False,"Got omega_ref = 0.0177 < 0.0178 = omega_0, too small!"
+GW190701_203306,9480,False,0.999466,False,"Got omega_ref = 0.0158 < 0.0158 = omega_0, too small!"
+GW230624_113103,5206,False,0.999463,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW190413_134308,10877,False,0.999445,False,"Got omega_ref = 0.0165 < 0.0165 = omega_0, too small!"
+GW190701_203306,22459,False,0.999433,False,"Got omega_ref = 0.0149 < 0.0149 = omega_0, too small!"
+GW190408_181802,8890,False,0.999412,False,"Got omega_ref = 0.0162 < 0.0162 = omega_0, too small!"
+GW190408_181802,8669,False,0.999412,False,"Got omega_ref = 0.0162 < 0.0162 = omega_0, too small!"
+GW230624_113103,18521,False,0.999405,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW230624_113103,15232,False,0.999402,False,"Got omega_ref = 0.0176 < 0.0176 = omega_0, too small!"
+GW190602_175927,21451,False,0.999401,False,"Got omega_ref = 0.0195 < 0.0196 = omega_0, too small!"
+GW230624_113103,15972,False,0.999394,False,"Got omega_ref = 0.0165 < 0.0165 = omega_0, too small!"
+GW230624_113103,11926,False,0.999366,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW190413_134308,19727,False,0.999352,False,"Got omega_ref = 0.0177 < 0.0177 = omega_0, too small!"
+GW190413_134308,6381,False,0.999352,False,"Got omega_ref = 0.0177 < 0.0177 = omega_0, too small!"
+GW230624_113103,7759,False,0.999327,False,"Got omega_ref = 0.0170 < 0.0170 = omega_0, too small!"
+GW230624_113103,21556,False,0.999310,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW230624_113103,18285,False,0.999290,False,"Got omega_ref = 0.0162 < 0.0162 = omega_0, too small!"
+GW230624_113103,11421,False,0.999281,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW230624_113103,2472,False,0.999265,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW230820_212515,5310,False,0.999262,False,"Got omega_ref = 0.0189 < 0.0189 = omega_0, too small!"
+GW230624_113103,13089,False,0.999255,False,"Got omega_ref = 0.0161 < 0.0161 = omega_0, too small!"
+GW230820_212515,2447,False,0.999222,False,"Got omega_ref = 0.0189 < 0.0189 = omega_0, too small!"
+GW190413_134308,8109,False,0.999180,False,"Got omega_ref = 0.0194 < 0.0194 = omega_0, too small!"
+GW240109_050431,16388,False,0.999171,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190413_134308,4328,False,0.999160,False,"Got omega_ref = 0.0178 < 0.0178 = omega_0, too small!"
+GW190413_134308,6019,False,0.999160,False,"Got omega_ref = 0.0178 < 0.0178 = omega_0, too small!"
+GW230820_212515,12073,False,0.999049,False,"Got omega_ref = 0.0191 < 0.0191 = omega_0, too small!"
+GW240109_050431,18172,False,0.999026,False,"Got omega_ref = 0.0155 < 0.0155 = omega_0, too small!"
+GW230820_212515,22290,False,0.998982,False,"Got omega_ref = 0.0187 < 0.0187 = omega_0, too small!"
+GW190413_134308,18392,False,0.998981,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW230820_212515,30411,False,0.998971,False,"Got omega_ref = 0.0188 < 0.0188 = omega_0, too small!"
+GW231108_125142,7959,False,0.998963,False,"Got omega_ref = 0.0157 < 0.0157 = omega_0, too small!"
+GW190413_134308,2718,False,0.998938,False,"Got omega_ref = 0.0184 < 0.0184 = omega_0, too small!"
+GW240109_050431,26583,False,0.998880,False,"Got omega_ref = 0.0157 < 0.0157 = omega_0, too small!"
+GW230820_212515,18515,False,0.998857,False,"Got omega_ref = 0.0192 < 0.0192 = omega_0, too small!"
+GW230820_212515,31424,False,0.998849,False,"Got omega_ref = 0.0197 < 0.0197 = omega_0, too small!"
+GW230820_212515,3031,False,0.998819,False,"Got omega_ref = 0.0199 < 0.0199 = omega_0, too small!"
+GW190408_181802,131,False,0.998811,False,"Got omega_ref = 0.0159 < 0.0159 = omega_0, too small!"
+GW190620_030421,5877,False,0.998807,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW190408_181802,8746,False,0.998764,False,"Got omega_ref = 0.0157 < 0.0157 = omega_0, too small!"
+GW190413_134308,3426,False,0.998762,False,"Got omega_ref = 0.0166 < 0.0166 = omega_0, too small!"
+GW190413_134308,18449,False,0.998752,False,"Got omega_ref = 0.0173 < 0.0173 = omega_0, too small!"
+GW230820_212515,15645,False,0.998711,False,"Got omega_ref = 0.0181 < 0.0182 = omega_0, too small!"
+GW190929_012149,3869,False,0.998704,False,"Got omega_ref = 0.0181 < 0.0181 = omega_0, too small!"
+GW190413_134308,6608,False,0.998589,False,"Got omega_ref = 0.0175 < 0.0176 = omega_0, too small!"
+GW230820_212515,24016,False,0.998570,False,"Got omega_ref = 0.0183 < 0.0183 = omega_0, too small!"
+GW190408_181802,7581,False,0.998509,False,"Got omega_ref = 0.0158 < 0.0158 = omega_0, too small!"
+GW190408_181802,1315,False,0.998478,False,"Got omega_ref = 0.0162 < 0.0162 = omega_0, too small!"
+GW190413_134308,18485,False,0.998426,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW190413_134308,10147,False,0.998414,False,"Got omega_ref = 0.0165 < 0.0165 = omega_0, too small!"
+GW190413_134308,13827,False,0.998414,False,"Got omega_ref = 0.0165 < 0.0165 = omega_0, too small!"
+GW190413_134308,310,False,0.998414,False,"Got omega_ref = 0.0165 < 0.0165 = omega_0, too small!"
+GW230820_212515,1025,False,0.998406,False,"Got omega_ref = 0.0196 < 0.0197 = omega_0, too small!"
+GW190413_134308,9654,False,0.998402,False,"Got omega_ref = 0.0201 < 0.0202 = omega_0, too small!"
+GW190701_203306,5674,False,0.998401,False,"Got omega_ref = 0.0181 < 0.0181 = omega_0, too small!"
+GW190701_203306,4903,False,0.998401,False,"Got omega_ref = 0.0181 < 0.0181 = omega_0, too small!"
+GW190413_134308,19106,False,0.998364,False,"Got omega_ref = 0.0202 < 0.0203 = omega_0, too small!"
+GW190413_134308,3178,False,0.998232,False,"Got omega_ref = 0.0183 < 0.0183 = omega_0, too small!"
+GW190701_203306,7295,False,0.998229,False,"Got omega_ref = 0.0162 < 0.0163 = omega_0, too small!"
+GW190701_203306,10122,False,0.998229,False,"Got omega_ref = 0.0162 < 0.0163 = omega_0, too small!"
+GW230820_212515,15025,False,0.998179,False,"Got omega_ref = 0.0193 < 0.0193 = omega_0, too small!"
+GW240109_050431,20122,False,0.998112,False,"Got omega_ref = 0.0156 < 0.0156 = omega_0, too small!"
+GW190929_012149,28018,False,0.998007,False,"Got omega_ref = 0.0179 < 0.0179 = omega_0, too small!"
+GW190413_134308,1015,False,0.997912,False,"Got omega_ref = 0.0164 < 0.0164 = omega_0, too small!"
+GW190929_012149,25891,False,0.997910,False,"Got omega_ref = 0.0184 < 0.0184 = omega_0, too small!"
+GW190929_012149,18919,False,0.997910,False,"Got omega_ref = 0.0184 < 0.0184 = omega_0, too small!"
+GW190408_181802,5079,False,0.997906,False,"Got omega_ref = 0.0164 < 0.0165 = omega_0, too small!"
+GW190413_134308,21601,False,0.997895,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW190413_134308,14930,False,0.997895,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW230820_212515,3386,False,0.997883,False,"Got omega_ref = 0.0156 < 0.0156 = omega_0, too small!"
+GW190413_134308,2424,False,0.997878,False,"Got omega_ref = 0.0190 < 0.0190 = omega_0, too small!"
+GW190620_030421,3804,False,0.997874,False,"Got omega_ref = 0.0164 < 0.0164 = omega_0, too small!"
+GW190413_134308,1883,False,0.997869,False,"Got omega_ref = 0.0185 < 0.0186 = omega_0, too small!"
+GW230820_212515,23643,False,0.997801,False,"Got omega_ref = 0.0184 < 0.0184 = omega_0, too small!"
+GW190805_211137,2273,False,0.997767,False,"Got omega_ref = 0.0172 < 0.0172 = omega_0, too small!"
+GW190701_203306,4976,False,0.997766,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190805_211137,1325,False,0.997690,False,"Got omega_ref = 0.0176 < 0.0176 = omega_0, too small!"
+GW230820_212515,25715,False,0.997668,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW190929_012149,6547,False,0.997641,False,"Got omega_ref = 0.0187 < 0.0187 = omega_0, too small!"
+GW190408_181802,8829,False,0.997616,False,"Got omega_ref = 0.0159 < 0.0160 = omega_0, too small!"
+GW190408_181802,7677,False,0.997616,False,"Got omega_ref = 0.0159 < 0.0160 = omega_0, too small!"
+GW190408_181802,10295,False,0.997555,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW190408_181802,8094,False,0.997555,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW190408_181802,9735,False,0.997537,False,"Got omega_ref = 0.0158 < 0.0159 = omega_0, too small!"
+GW190408_181802,9650,False,0.997537,False,"Got omega_ref = 0.0158 < 0.0159 = omega_0, too small!"
+GW190620_030421,2889,False,0.997522,False,"Got omega_ref = 0.0183 < 0.0184 = omega_0, too small!"
+GW190620_030421,3474,False,0.997421,False,"Got omega_ref = 0.0175 < 0.0175 = omega_0, too small!"
+GW230820_212515,10523,False,0.997383,False,"Got omega_ref = 0.0182 < 0.0182 = omega_0, too small!"
+GW230820_212515,19301,False,0.997362,False,"Got omega_ref = 0.0195 < 0.0195 = omega_0, too small!"
+GW190805_211137,699,False,0.997246,False,"Got omega_ref = 0.0196 < 0.0197 = omega_0, too small!"
+GW190805_211137,5621,False,0.997182,False,"Got omega_ref = 0.0173 < 0.0173 = omega_0, too small!"
+GW190805_211137,5678,False,0.997182,False,"Got omega_ref = 0.0173 < 0.0173 = omega_0, too small!"
+GW190929_012149,27569,False,0.997181,False,"Got omega_ref = 0.0190 < 0.0190 = omega_0, too small!"
+GW230820_212515,11992,False,0.997167,False,"Got omega_ref = 0.0188 < 0.0189 = omega_0, too small!"
+GW190408_181802,4463,False,0.997099,False,"Got omega_ref = 0.0158 < 0.0158 = omega_0, too small!"
+GW240109_050431,2382,False,0.997053,False,"Got omega_ref = 0.0157 < 0.0158 = omega_0, too small!"
+GW190701_203306,14260,False,0.997021,False,"Got omega_ref = 0.0174 < 0.0175 = omega_0, too small!"
+GW190701_203306,20510,False,0.997021,False,"Got omega_ref = 0.0174 < 0.0175 = omega_0, too small!"
+GW190701_203306,19916,False,0.997021,False,"Got omega_ref = 0.0174 < 0.0175 = omega_0, too small!"
+GW190620_030421,5674,False,0.997008,False,"Got omega_ref = 0.0171 < 0.0171 = omega_0, too small!"
+GW190620_030421,7185,False,0.997008,False,"Got omega_ref = 0.0171 < 0.0171 = omega_0, too small!"
+GW190620_030421,7950,False,0.997008,False,"Got omega_ref = 0.0171 < 0.0171 = omega_0, too small!"
+GW190620_030421,8596,False,0.997008,False,"Got omega_ref = 0.0171 < 0.0171 = omega_0, too small!"
+GW190408_181802,4789,False,0.996984,False,"Got omega_ref = 0.0161 < 0.0161 = omega_0, too small!"
+GW230820_212515,19694,False,0.996977,False,"Got omega_ref = 0.0180 < 0.0181 = omega_0, too small!"
+GW190701_203306,5027,False,0.996709,False,"Got omega_ref = 0.0170 < 0.0171 = omega_0, too small!"
+GW190408_181802,9947,False,0.996665,False,"Got omega_ref = 0.0174 < 0.0174 = omega_0, too small!"
+GW240109_050431,23755,False,0.996633,False,"Got omega_ref = 0.0154 < 0.0155 = omega_0, too small!"
+GW190620_030421,1991,False,0.996629,False,"Got omega_ref = 0.0171 < 0.0172 = omega_0, too small!"
+GW190620_030421,3880,False,0.996611,False,"Got omega_ref = 0.0178 < 0.0179 = omega_0, too small!"
+GW190929_012149,1214,False,0.996598,False,"Got omega_ref = 0.0192 < 0.0192 = omega_0, too small!"
+GW190408_181802,151,False,0.996550,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW190929_012149,30392,False,0.996523,False,"Got omega_ref = 0.0184 < 0.0184 = omega_0, too small!"
+GW240109_050431,17825,False,0.996405,False,"Got omega_ref = 0.0155 < 0.0156 = omega_0, too small!"
+GW190408_181802,4048,False,0.996362,False,"Got omega_ref = 0.0159 < 0.0160 = omega_0, too small!"
+GW190408_181802,10431,False,0.996344,False,"Got omega_ref = 0.0157 < 0.0158 = omega_0, too small!"
+GW190408_181802,7030,False,0.996344,False,"Got omega_ref = 0.0157 < 0.0158 = omega_0, too small!"
+GW190929_012149,28580,False,0.996251,False,"Got omega_ref = 0.0188 < 0.0189 = omega_0, too small!"
+GW190620_030421,5534,False,0.996170,False,"Got omega_ref = 0.0172 < 0.0173 = omega_0, too small!"
+GW190620_030421,5794,False,0.996170,False,"Got omega_ref = 0.0172 < 0.0173 = omega_0, too small!"
+GW190620_030421,7960,False,0.996170,False,"Got omega_ref = 0.0172 < 0.0173 = omega_0, too small!"
+GW190929_012149,21060,False,0.996108,False,"Got omega_ref = 0.0192 < 0.0192 = omega_0, too small!"
+GW190929_012149,27312,False,0.996000,False,"Got omega_ref = 0.0181 < 0.0182 = omega_0, too small!"
+GW190929_012149,16713,False,0.996000,False,"Got omega_ref = 0.0181 < 0.0182 = omega_0, too small!"
+GW190929_012149,22612,False,0.995968,False,"Got omega_ref = 0.0185 < 0.0186 = omega_0, too small!"
+GW190929_012149,28703,False,0.995968,False,"Got omega_ref = 0.0185 < 0.0186 = omega_0, too small!"
+GW190929_012149,25380,False,0.995960,False,"Got omega_ref = 0.0196 < 0.0197 = omega_0, too small!"
+GW240109_050431,26588,False,0.995760,False,"Got omega_ref = 0.0163 < 0.0164 = omega_0, too small!"
+GW190620_030421,3940,False,0.995595,False,"Got omega_ref = 0.0180 < 0.0180 = omega_0, too small!"
+GW190929_012149,15791,False,0.995555,False,"Got omega_ref = 0.0177 < 0.0178 = omega_0, too small!"
+GW190701_203306,21284,False,0.995537,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW190701_203306,19126,False,0.995537,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW190929_012149,10381,False,0.995489,False,"Got omega_ref = 0.0187 < 0.0188 = omega_0, too small!"
+GW190701_203306,2025,False,0.995371,False,"Got omega_ref = 0.0162 < 0.0163 = omega_0, too small!"
+GW190929_012149,11764,False,0.995243,False,"Got omega_ref = 0.0183 < 0.0183 = omega_0, too small!"
+GW190929_012149,6207,False,0.995104,False,"Got omega_ref = 0.0179 < 0.0180 = omega_0, too small!"
+GW190929_012149,1442,False,0.995096,False,"Got omega_ref = 0.0177 < 0.0178 = omega_0, too small!"
+GW190805_211137,2641,False,0.994968,False,"Got omega_ref = 0.0169 < 0.0170 = omega_0, too small!"
+GW190929_012149,23701,False,0.994896,False,"Got omega_ref = 0.0199 < 0.0200 = omega_0, too small!"
+GW190929_012149,21729,False,0.994787,False,"Got omega_ref = 0.0179 < 0.0180 = omega_0, too small!"
+GW190701_203306,6883,False,0.994772,False,"Got omega_ref = 0.0160 < 0.0160 = omega_0, too small!"
+GW190620_030421,6359,False,0.994670,False,"Got omega_ref = 0.0168 < 0.0169 = omega_0, too small!"
+GW190805_211137,1305,False,0.994595,False,"Got omega_ref = 0.0167 < 0.0168 = omega_0, too small!"
+GW190620_030421,3402,False,0.994191,False,"Got omega_ref = 0.0178 < 0.0179 = omega_0, too small!"
+GW190620_030421,6407,False,0.994171,False,"Got omega_ref = 0.0173 < 0.0174 = omega_0, too small!"
+GW190620_030421,7052,False,0.994171,False,"Got omega_ref = 0.0173 < 0.0174 = omega_0, too small!"
+GW190519_153544,4389,False,0.994132,False,"Got omega_ref = 0.0180 < 0.0181 = omega_0, too small!"
+GW190701_203306,5668,False,0.993972,False,"Got omega_ref = 0.0161 < 0.0162 = omega_0, too small!"
+GW240109_050431,18726,False,0.993846,False,"Got omega_ref = 0.0151 < 0.0152 = omega_0, too small!"
+GW190620_030421,3501,False,0.993688,False,"Got omega_ref = 0.0160 < 0.0161 = omega_0, too small!"
+GW190620_030421,6176,False,0.993504,False,"Got omega_ref = 0.0177 < 0.0178 = omega_0, too small!"
+GW190620_030421,6466,False,0.993504,False,"Got omega_ref = 0.0177 < 0.0178 = omega_0, too small!"
+GW190701_203306,3855,False,0.993384,False,"Got omega_ref = 0.0165 < 0.0166 = omega_0, too small!"
+GW190701_203306,15142,False,0.993201,False,"Got omega_ref = 0.0165 < 0.0166 = omega_0, too small!"
+GW190701_203306,17484,False,0.993201,False,"Got omega_ref = 0.0165 < 0.0166 = omega_0, too small!"
+GW190701_203306,12561,False,0.993201,False,"Got omega_ref = 0.0165 < 0.0166 = omega_0, too small!"
+GW190701_203306,20895,False,0.993201,False,"Got omega_ref = 0.0165 < 0.0166 = omega_0, too small!"
+GW190620_030421,2189,False,0.992231,False,"Got omega_ref = 0.0176 < 0.0178 = omega_0, too small!"
+GW240109_050431,13138,False,0.992138,False,"Got omega_ref = 0.0164 < 0.0165 = omega_0, too small!"
+GW240109_050431,26243,False,0.992054,False,"Got omega_ref = 0.0149 < 0.0150 = omega_0, too small!"
+GW240109_050431,15471,False,0.991997,False,"Got omega_ref = 0.0153 < 0.0155 = omega_0, too small!"
+GW240109_050431,20486,False,0.991942,False,"Got omega_ref = 0.0152 < 0.0154 = omega_0, too small!"
+GW190620_030421,3606,False,0.991937,False,"Got omega_ref = 0.0171 < 0.0172 = omega_0, too small!"
+GW190805_211137,415,False,0.991732,False,"Got omega_ref = 0.0175 < 0.0176 = omega_0, too small!"
+GW190620_030421,193,False,0.991716,False,"Got omega_ref = 0.0175 < 0.0177 = omega_0, too small!"
+GW190701_203306,16307,False,0.991703,False,"Got omega_ref = 0.0159 < 0.0160 = omega_0, too small!"
+GW190805_211137,1515,False,0.991599,False,"Got omega_ref = 0.0185 < 0.0186 = omega_0, too small!"
+GW240109_050431,8170,False,0.991085,False,"Got omega_ref = 0.0157 < 0.0158 = omega_0, too small!"
+GW170104,14813,False,0.990524,False,"Got omega_ref = 0.0151 < 0.0152 = omega_0, too small!"
+GW170104,21816,False,0.990524,False,"Got omega_ref = 0.0151 < 0.0152 = omega_0, too small!"
+GW240109_050431,6737,False,0.989756,False,"Got omega_ref = 0.0152 < 0.0154 = omega_0, too small!"
+GW241111_111552,3842,False,0.988767,False,"Got omega_ref = 0.0160 < 0.0162 = omega_0, too small!"
+GW170104,10535,False,0.988426,False,"Got omega_ref = 0.0159 < 0.0161 = omega_0, too small!"
+GW240109_050431,5031,False,0.988331,False,"Got omega_ref = 0.0157 < 0.0159 = omega_0, too small!"
+GW240109_050431,2127,False,0.988256,False,"Got omega_ref = 0.0153 < 0.0154 = omega_0, too small!"
+GW240109_050431,12229,False,0.987914,False,"Got omega_ref = 0.0153 < 0.0155 = omega_0, too small!"
+GW170104,4159,False,0.986032,False,"Got omega_ref = 0.0160 < 0.0162 = omega_0, too small!"
+GW240109_050431,9228,False,0.985752,False,"Got omega_ref = 0.0149 < 0.0151 = omega_0, too small!"
+GW240109_050431,18734,False,0.985268,False,"Got omega_ref = 0.0160 < 0.0163 = omega_0, too small!"
+GW240109_050431,4215,False,0.984966,False,"Got omega_ref = 0.0154 < 0.0156 = omega_0, too small!"
+GW240109_050431,25096,False,0.984305,False,"Got omega_ref = 0.0159 < 0.0161 = omega_0, too small!"
+GW170104,13301,False,0.983320,False,"Got omega_ref = 0.0161 < 0.0164 = omega_0, too small!"
+GW191230_180458,3080,False,0.979098,False,"Got omega_ref = 0.0168 < 0.0172 = omega_0, too small!"
+GW191204_110529,8235,False,0.978820,False,"Got omega_ref = 0.0153 < 0.0156 = omega_0, too small!"
+GW190805_211137,2579,False,0.977909,False,"Got omega_ref = 0.0181 < 0.0185 = omega_0, too small!"
+GW190805_211137,2501,False,0.977715,False,"Got omega_ref = 0.0179 < 0.0183 = omega_0, too small!"
+GW190805_211137,2643,False,0.975476,False,"Got omega_ref = 0.0182 < 0.0186 = omega_0, too small!"
+GW190602_175927,11094,False,0.975356,False,"Got omega_ref = 0.0176 < 0.0181 = omega_0, too small!"
+GW190805_211137,2502,False,0.971614,False,"Got omega_ref = 0.0204 < 0.0210 = omega_0, too small!"
+GW190805_211137,2089,False,0.971614,False,"Got omega_ref = 0.0204 < 0.0210 = omega_0, too small!"
+GW190602_175927,28338,False,0.971515,False,"Got omega_ref = 0.0182 < 0.0187 = omega_0, too small!"
+GW190602_175927,17130,False,0.971371,False,"Got omega_ref = 0.0192 < 0.0198 = omega_0, too small!"
+GW191230_180458,408,False,0.965746,False,"Got omega_ref = 0.0185 < 0.0192 = omega_0, too small!"
+GW191230_180458,1273,False,0.963862,False,"Got omega_ref = 0.0178 < 0.0185 = omega_0, too small!"
+GW191230_180458,1496,False,0.962645,False,"Got omega_ref = 0.0165 < 0.0171 = omega_0, too small!"
+GW190805_211137,2075,False,0.962360,False,"Got omega_ref = 0.0181 < 0.0188 = omega_0, too small!"
+GW190805_211137,1520,False,0.962360,False,"Got omega_ref = 0.0181 < 0.0188 = omega_0, too small!"
+GW190805_211137,5906,False,0.959592,False,"Got omega_ref = 0.0171 < 0.0178 = omega_0, too small!"
+GW190805_211137,3587,False,0.959592,False,"Got omega_ref = 0.0171 < 0.0178 = omega_0, too small!"
+GW191230_180458,2485,False,0.956642,False,"Got omega_ref = 0.0167 < 0.0175 = omega_0, too small!"
+GW191204_110529,12776,False,0.953970,False,"Got omega_ref = 0.0166 < 0.0174 = omega_0, too small!"
+GW190805_211137,5737,False,0.953334,False,"Got omega_ref = 0.0181 < 0.0190 = omega_0, too small!"
+GW190805_211137,5648,False,0.953334,False,"Got omega_ref = 0.0181 < 0.0190 = omega_0, too small!"
+GW190805_211137,6181,False,0.953334,False,"Got omega_ref = 0.0181 < 0.0190 = omega_0, too small!"
+GW190805_211137,2177,False,0.952948,False,"Got omega_ref = 0.0169 < 0.0177 = omega_0, too small!"
+GW191230_180458,1569,False,0.951925,False,"Got omega_ref = 0.0172 < 0.0180 = omega_0, too small!"
+GW190805_211137,4960,False,0.950754,False,"Got omega_ref = 0.0178 < 0.0187 = omega_0, too small!"
+GW191204_110529,6091,False,0.949761,False,"Got omega_ref = 0.0165 < 0.0174 = omega_0, too small!"
+GW190805_211137,2694,False,0.949407,False,"Got omega_ref = 0.0174 < 0.0183 = omega_0, too small!"
+GW190805_211137,1954,False,0.948188,False,"Got omega_ref = 0.0171 < 0.0181 = omega_0, too small!"
+GW191204_110529,9824,False,0.931259,False,"Got omega_ref = 0.0166 < 0.0179 = omega_0, too small!"
+GW191230_180458,230,False,0.925129,False,"Got omega_ref = 0.0158 < 0.0170 = omega_0, too small!"
+CONTROL:GW151226,0,False,0.420360,False,"Got omega_ref = 0.0069 < 0.0163 = omega_0, too small!"
+CONTROL:GW151226,1,False,0.437559,False,"Got omega_ref = 0.0076 < 0.0174 = omega_0, too small!"
+CONTROL:GW151226,2,False,0.433737,False,"Got omega_ref = 0.0074 < 0.0171 = omega_0, too small!"
+CONTROL:GW151226,3,False,0.487045,False,"Got omega_ref = 0.0103 < 0.0211 = omega_0, too small!"
+CONTROL:GW151226,4,False,0.436395,False,"Got omega_ref = 0.0076 < 0.0173 = omega_0, too small!"

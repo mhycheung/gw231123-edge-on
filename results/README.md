@@ -22,6 +22,7 @@ Over the 18185 C00:NRSur7dq4 posterior samples, the median $|\iota_Q - 90^\circ|
 | task | [t02-posterior-inclination](../tasks/t02-posterior-inclination/context.md) |
 | rests on | [r-t02-inclination-bands](../tasks/t02-posterior-inclination/results/r-t02-inclination-bands.md), [r-t01-nrsur-extrapolation](../tasks/t01-merger-inclination/results/r-t01-nrsur-extrapolation.md), [r-t01-peak-ambiguity](../tasks/t01-merger-inclination/results/r-t01-peak-ambiguity.md) |
 | uses | [@GW231123PE2025], [@Ravishankar2026] |
+| used by | [r-t04-gwtc-merger-rank](../tasks/t04-gwtc-merger-incl/results/r-t04-gwtc-merger-rank.md), [r-t05-waveform-model-dependence](../tasks/t05-other-wf-edge-on/results/r-t05-waveform-model-dependence.md), [r-t08-population-surprise](../tasks/t08-population-surprise/results/r-t08-population-surprise.md), [r-t09-node-edge-on](../tasks/t09-node-inclination/results/r-t09-node-edge-on.md) |
 | evidence | [`tasks/t02-posterior-inclination/S3/provenance.yaml`](../tasks/t02-posterior-inclination/S3/provenance.yaml) |
 | full description | [r-t02-near-edge-on-at-merger](../tasks/t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md) |
 

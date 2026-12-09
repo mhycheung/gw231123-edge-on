@@ -1,0 +1,24 @@
+{
+ "n_points": 8000,
+ "n_finite": 8000,
+ "counts": {
+  "$0\\le\\chi_p<0.4$ bin 0": 494,
+  "$0\\le\\chi_p<0.4$ bin 1": 523,
+  "$0\\le\\chi_p<0.4$ bin 2": 500,
+  "$0\\le\\chi_p<0.4$ bin 3": 478,
+  "$0\\le\\chi_p<0.4$ bin 4": 481,
+  "$0\\le\\chi_p<0.4$ bin 5": 510,
+  "$0.4\\le\\chi_p<0.7$ bin 0": 568,
+  "$0.4\\le\\chi_p<0.7$ bin 1": 550,
+  "$0.4\\le\\chi_p<0.7$ bin 2": 619,
+  "$0.4\\le\\chi_p<0.7$ bin 3": 628,
+  "$0.4\\le\\chi_p<0.7$ bin 4": 564,
+  "$0.4\\le\\chi_p<0.7$ bin 5": 551,
+  "$0.7\\le\\chi_p\\le1$ bin 0": 259,
+  "$0.7\\le\\chi_p\\le1$ bin 1": 247,
+  "$0.7\\le\\chi_p\\le1$ bin 2": 252,
+  "$0.7\\le\\chi_p\\le1$ bin 3": 235,
+  "$0.7\\le\\chi_p\\le1$ bin 4": 269,
+  "$0.7\\le\\chi_p\\le1$ bin 5": 272
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "tag": "gwtc5_noreweight",
+ "popsummary": "data/t08-population-surprise/pop/popsummary_files/gwtc5_updated_default_mmax_mass_TwoPeakBrokenPowerLawSmoothedMassDistribution_redshift_PowerLawRedshift_magnitude_iid_spin_magnitude_gaussian_tilt_iid_spin_orientation_popsummary_result.h5",
+ "s2": "data/t08-population-surprise/S2/found_M60_sorted",
+ "no_reweight": true,
+ "fixed_theta_deg": null,
+ "n_draw": 400,
+ "n_obs": 50,
+ "kernel_lnM": 0.05,
+ "coverage": {
+  "found_in_window": 139289,
+  "failed_in_window": 120
+ },
+ "failed_weight_frac_in_window": {
+  "median": 0.00025920315467353196,
+  "max": 0.0021951042983828803
+ },
+ "ess_injections_kernel": {
+  "min": 2452.035748445006,
+  "p5": 4678.285135209609,
+  "median": 7264.062082884278
+ },
+ "ess_gw231123_reweight": {
+  "min": 18185.0,
+  "median": 18185.0
+ },
+ "M_obs_reweighted": {
+  "median": 236.83230603446953,
+  "p5": 204.72676558737106,
+  "p95": 259.7638161742902
+ },
+ "theta_Q0": {
+  "p_edge_mean": 0.08134747207149699,
+  "p_edge_mc_err": 0.0007083228590447266,
+  "p_edge_per_draw_median": 0.07893321418203735,
+  "p_edge_per_draw_90": [
+   0.06277481456551874,
+   0.10704318870385987
+  ],
+  "p_edge_over_obs_samples_median": 0.05826631312122721,
+  "p_edge_over_obs_samples_90": [
+   0.012473196427329275,
+   0.21875627432902495
+  ],
+  "odds_edge_over_face_median": 0.855166139664749,
+  "odds_edge_over_face_90": [
+   0.5836181258862777,
+   5.1869723156040095
+  ],
+  "theta_obs_reweighted_median_deg": 13.028138484427842,
+  "theta_obs_reweighted_90_deg": [
+   2.809710225594254,
+   32.382822131077745
+  ],
+  "control_mean_should_be_0.5": 0.5009931668732324,
+  "control_mc_err": 0.002050303836556359
+ },
+ "theta_node0": {
+  "p_edge_mean": 0.04290316851923802,
+  "p_edge_mc_err": 0.0005986209495887168,
+  "p_edge_per_draw_median": 0.0408524273632033,
+  "p_edge_per_draw_90": [
+   0.02671081691405752,
+   0.06547404486551173
+  ],
+  "p_edge_over_obs_samples_median": 0.017098250770464424,
+  "p_edge_over_obs_samples_90": [
+   0.004308745845804415,
+   0.1708355971306577
+  ],
+  "odds_edge_over_face_median": 0.03659364632903693,
+  "odds_edge_over_face_90": [
+   0.017289871854149267,
+   0.19901419213804783
+  ],
+  "theta_obs_reweighted_median_deg": 20.24732083228963,
+  "theta_obs_reweighted_90_deg": [
+   9.890220435752495,
+   46.888228266933304
+  ],
+  "control_mean_should_be_0.5": 0.5008133884331691,
+  "control_mc_err": 0.0020375403653946707
+ },
+ "theta_plane0": {
+  "p_edge_mean": 0.0778983487202232,
+  "p_edge_mc_err": 0.0006935826910097258,
+  "p_edge_per_draw_median": 0.07544306306603316,
+  "p_edge_per_draw_90": [
+   0.059956656550926024,
+   0.10285694745992356
+  ],
+  "p_edge_over_obs_samples_median": 0.05567868552982218,
+  "p_edge_over_obs_samples_90": [
+   0.012879359809695725,
+   0.21049127726629255
+  ],
+  "odds_edge_over_face_median": 0.8819923691851113,
+  "odds_edge_over_face_90": [
+   0.5828082178370314,
+   3.6996843344005477
+  ],
+  "theta_obs_reweighted_median_deg": 12.489468480776694,
+  "theta_obs_reweighted_90_deg": [
+   3.095997876954653,
+   31.72147331293978
+  ],
+  "control_mean_should_be_0.5": 0.5009802529305545,
+  "control_mc_err": 0.002050153582214444
+ }
+}

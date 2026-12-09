@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- opsci-graph 03cbb8caae286757 -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2937;background:#fff}
+#bar{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #e5e7eb;background:#f9fafb;z-index:3;overflow-x:auto;white-space:nowrap}
+#bar input{width:170px;padding:3px 6px;border:1px solid #d1d5db;border-radius:4px;font:inherit}
+#bar button{padding:2px 8px;border:1px solid #d1d5db;border-radius:4px;background:#fff;cursor:pointer;font:inherit}
+#bar button.on{background:#1f2937;color:#fff;border-color:#1f2937}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;margin-right:3px;border-radius:10px;border:1px solid #d1d5db;cursor:pointer;font-size:12px;background:#fff;user-select:none}
+.chip.off{opacity:.35;text-decoration:line-through}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+#help{color:#6b7280;font-size:11px;margin-left:4px}
+#view{position:absolute;top:35px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;background:#fff}
+#view.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.box{position:absolute;box-sizing:border-box;border:1.5px solid #8c8c8c;border-radius:8px;background:#f5f5f5}
+.box.brain{border:1.5px dashed #c2410c;background:#fff7ed}
+.box .hd{position:absolute;left:8px;top:5px;right:8px;font-size:11px;line-height:1.25;color:#374151}
+.box .hd b{font-variant:small-caps;font-weight:600}
+.box .hd a{color:inherit;text-decoration:none;cursor:pointer}
+.box .hd a:hover b{text-decoration:underline}
+.box.brain .hd{color:#c2410c}
+.card{position:absolute;box-sizing:border-box;background:#fff;border:1px solid;border-radius:4px;padding:3px 5px 3px 9px;overflow:hidden;cursor:pointer;line-height:1.2;font-size:10px}
+.card.grow{height:auto !important;z-index:1}
+.card:hover{box-shadow:0 0 0 2px #93c5fd}
+.card .bar{position:absolute;left:1px;top:1px;bottom:1px;width:3px}
+.card .id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em;color:#6b7280;word-break:break-all}
+.card .t{margin-top:1px}
+.card .m{font-size:.8em;font-style:italic;color:#6b7280;margin-top:2px}
+.card .g{font-family:ui-monospace,Menlo,monospace;font-size:.8em;color:#6d28d9;margin-top:2px}
+.card.premise{background:#fafafa}
+.card.premise .t{color:#555}
+.card.verif{border-style:double;border-width:3px}
+.card.aband{border-style:dashed}
+.card.risk{border:2.5px solid #dc2626}
+.badge{display:inline-block;font-size:7px;line-height:1.3;color:#fff;padding:0 3px;border-radius:2px;text-transform:uppercase;letter-spacing:.03em;vertical-align:middle}
+.card .badge{position:absolute;right:3px;top:2px}
+.card.hasb{padding-top:9px}
+.lp{position:absolute;font-size:8.5px;font-style:italic;color:#6b7280;background:#fff;padding:0 1px;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.dim{opacity:.13}
+.gone{visibility:hidden}
+.hit{box-shadow:0 0 0 3px #f59e0b}
+.sel{box-shadow:0 0 0 3px #2563eb !important}
+#panel{position:absolute;top:35px;right:0;bottom:0;width:300px;max-width:85%;box-sizing:border-box;background:#fff;border-left:1px solid #e5e7eb;box-shadow:-2px 0 6px rgba(0,0,0,.06);padding:8px 12px 16px;overflow:auto;z-index:4;display:none}
+#panel .x{float:right;cursor:pointer;border:0;background:none;font-size:18px;line-height:1;color:#6b7280}
+#panel h3{margin:4px 0 4px;font-size:14px}
+#panel .pid{font:11px ui-monospace,Menlo,monospace;color:#6b7280;word-break:break-all;margin-top:4px}
+#panel .meta{color:#6b7280;font-style:italic;font-size:12px}
+#panel a.open{display:inline-block;margin:8px 6px 2px 0;padding:4px 10px;background:#2563eb;color:#fff;border-radius:4px;text-decoration:none}
+#panel p.hint{font-size:11px;color:#6b7280}
+#panel p{margin:8px 0}
+#panel b.h{display:block;margin-top:10px;font-size:12px;color:#374151}
+#panel ul{padding-left:16px;margin:3px 0}
+#panel li{margin:2px 0}
+#panel li a{cursor:pointer;color:#2563eb;word-break:break-all}
+#mini{position:absolute;left:8px;bottom:8px;border:1px solid #d1d5db;background:rgba(255,255,255,.92);z-index:2;cursor:crosshair;border-radius:3px}
+</style></head><body>
+<div id="bar"><input id="q" placeholder="Search id or title (Enter: next)"><button id="fit" title="Show the whole graph">Fit</button><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="focus" title="Show only what the selected card rests on and what uses it">Lineage only</button><span id="chips"></span><span id="help">wheel: zoom &middot; drag: pan &middot; click: details &middot; double-click: open</span></div>
+<div id="view"><div id="world"><svg id="edges" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+<canvas id="mini"></canvas>
+<div id="panel"></div>
+<script id="opsci-graph-data" type="application/json">{"W":1440.0,"H":1521.0,"cards":[{"id":"r-t01-beaming-offset","title":"$\\iota_E$ (direction of maximum emission) contains a beaming offset from the odd-$m$ modes","meta":"statement · done · unverified","status":"done","summary":"The direction of maximum emission is not the orbital axis when odd-$m$ modes are present: for an aligned-spin $q = 1.5$ control the offset is $3.3^\\circ$ at $t^* - 500\\,M$ and $5.6^\\circ$ at $t^*$. $\\iota_E$ therefore differs from $\\iota_Q$ by this beaming offset as well as by any frame difference.","href":"../tasks/t01-merger-inclination/results/r-t01-beaming-offset.md","box":"t01-merger-inclination","x":239.0,"y":402.9,"w":158.0,"h":70.2},{"id":"r-t01-ml-inclination-vs-time","title":"For the maximum-likelihood sample, $\\iota_Q$ rises from 64 deg at $f_{\\rm ref}$ to about 90 deg near merger","meta":"figure · done · unverified","status":"done","tags":["GW231123PE2025","Ravishankar2026"],"summary":"ML sample 6096 of C00:NRSur7dq4 ($\\iota = 64.3^\\circ$ at $f_{\\rm ref} = 10$ Hz): $\\iota_Q(t)$ reaches a maximum of $89.1^\\circ$ (v2) / $90.0^\\circ$ (v1) at $t \\approx -6\\,M$. At the strain peak $t^*$, $\\iota_Q = 81.8^\\circ$ (v2, $t^* = -27\\,M$) or $89.8^\\circ$ (v1, $t^* = -2.7\\,M$).","href":"../tasks/t01-merger-inclination/results/r-t01-ml-inclination-vs-time.md","box":"t01-merger-inclination","x":440.0,"y":310.6,"w":158.0,"h":80.8},{"id":"r-t01-nrsur-extrapolation","title":"NRSur7dq4v2 is used outside its training range for GW231123","meta":"assumption · done · unverified","status":"done","rank":"premise","tags":["Ravishankar2026","Varma2019","GW231123PE2025"],"summary":"Every inclination in this project comes from NRSur7dq4v2 (and NRSur7dq4 as a cross-check). The GW231123 maximum-likelihood spins, 0.96 and 0.99, lie outside the surrogate training range ($\\chi \\le 0.8$); the LVK parameter estimation used the same extrapolated model, so the posterior rests on the same assumption.","href":"../tasks/t01-merger-inclination/results/r-t01-nrsur-extrapolation.md","box":"t01-merger-inclination","x":38.0,"y":398.8,"w":158.0,"h":74.4},{"id":"r-t01-peak-ambiguity","title":"The time of peak strain $t^*$ is unstable for GW231123: $|h|$ has three near-equal peaks","meta":"statement · done · unverified","status":"done","summary":"For the ML sample, $|h_+ - i h_\\times|$ along the line of sight has three peaks within 1-9 % of each other, at $t = -27, -13, -3\\,M$. NRSur7dq4v2 and NRSur7dq4 agree on $\\iota_Q$ at each peak (82, 87-88, 89-90 deg) but choose different peaks as highest (margins 1-2 %). An inclination \"at peak strain\" is therefore ill-defined; t02 reports $\\iota$ at $t = 0$ of the model time axis instead.","href":"../tasks/t01-merger-inclination/results/r-t01-peak-ambiguity.md","box":"t01-merger-inclination","x":239.0,"y":310.9,"w":158.0,"h":70.2},{"id":"r-t02-inclination-bands","title":"Credible bands of $\\iota_Q(t)$ and $\\iota_E(t)$ over the GW231123 posterior and prior","meta":"figure · done · unverified","status":"done","tags":["GW231123PE2025","Ravishankar2026"],"summary":"Pointwise 68 % and 90 % bands of $\\iota_Q(t)$, $\\iota_E(t)$ against $t/M$ for all 18185 posterior samples and 5000 prior draws. The prior bands are flat in $t$ (control). The posterior $\\iota$ is bimodal about $90^\\circ$, so the band median of $\\iota$ is misleading; the folded $|\\iota - 90^\\circ|$ plot is unimodal. $\\iota_Q$ is constant for $t > +20\\,M$ in every sample (cause not tested): do not read the post-merger part.","href":"../tasks/t02-posterior-inclination/results/r-t02-inclination-bands.md","box":"t02-posterior-inclination","x":440.0,"y":551.6,"w":158.0,"h":80.8},{"id":"r-t02-near-edge-on-at-merger","title":"GW231123 is close to edge-on at merger: $P(|\\iota_Q(0) - 90^\\circ| < 20^\\circ) = 0.82$, against 0.33 for the prior","meta":"value · done · unverified · milestone","status":"done","rank":"milestone","tags":["GW231123PE2025","Ravishankar2026"],"summary":"Over the 18185 C00:NRSur7dq4 posterior samples, the median $|\\iota_Q - 90^\\circ|$ falls from $39.0^\\circ$ at $f_{\\rm ref}$ to $12.6^\\circ$ at $t = 0$ (minimum $8.2^\\circ$ at $t = -12\\,M$). $P(|\\iota_Q(0) - 90^\\circ| < 20^\\circ) = 0.82$ (posterior) vs 0.33 (prior); at $f_{\\rm ref}$ the posterior value is 0.027. The prior distribution does not change with time.","href":"../tasks/t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md","box":"t02-posterior-inclination","x":641.0,"y":551.6,"w":158.0,"h":100.8},{"id":"r-t03-edge-on-metric-volume","title":"Edge-on orientations at merger have about 18 times more distinguishable waveforms per unit prior probability near GW231123 (median ratio); the ratio does not rise with $\\chi_p$, though $s$ itself does","meta":"value · done · unverified","status":"done","tags":["GW231123PE2025","Varma2019","lalsuite","gwsurrogate"],"summary":"For 8000 prior draws in the GW231123 mass window, the density of distinguishable NRSur7dq4 waveforms per unit prior probability, $s$, is larger edge-on at merger ($|\\iota_Q(0) - 90^\\circ| < 20^\\circ$) than elsewhere. Ratio of medians $R_{\\rm edge} = 18$ (68 %: 16-20); by $\\chi_p$ bin 20.7, 16.5, 12.2 (the ratio does not rise, although the median of $s$ rises with $\\chi_p$ at every inclination, `r-t03-s-vs-inclination-figure`). The ratio of means (the plan's definition) is $\\sim 2\\times10^3$ but not converged: the 10 largest of 2697 edge-on points hold 91 % of the sum. Among posterior samples the ratio of medians is 1.13 (1.03-1.21).","href":"../tasks/t03-mismatch-volume/results/r-t03-edge-on-metric-volume.md","box":"t03-mismatch-volume","x":440.0,"y":731.3,"w":158.0,"h":137.4},{"id":"r-t03-s-vs-inclination-figure","title":"Distinguishable waveforms per unit prior probability, $s$, against $|\\cos\\iota_Q(t_{\\rm peak})|$: $s$ falls from edge-on to face-on, and its median rises with precession at every inclination","meta":"figure · done · unverified · milestone","status":"done","rank":"milestone","tags":["GW231123PE2025","Varma2019","lalsuite","gwsurrogate"],"summary":"For 8000 prior draws in the GW231123 mass window, $\\log_{10}s$ falls from edge-on to face-on in every $\\chi_p$ bin (medians by 1.8-2.4 decades). In the median, $s$ rises with precession at every inclination: the $\\chi_p\\ge0.7$ bin lies 2.2-2.8 decades above the $\\chi_p<0.4$ bin, of which 0.8-1.2 decades come from $\\sqrt{\\det g^\\theta}$. The rise is about the same at all inclinations, so the edge-on ratio $R_{\\rm edge}$ does not rise with $\\chi_p$. The means are not converged.","href":"../tasks/t03-mismatch-volume/results/r-t03-s-vs-inclination-figure.md","box":"t03-mismatch-volume","x":239.0,"y":857.3,"w":158.0,"h":133.4},{"id":"r-t03-signal-norm-mechanism","title":"The metric volume element of the normalised signal grows as the network signal weakens: $\\sqrt{\\det g^\\theta}\\propto\\langle h,h\\rangle^{-4.5}$ when only $\\psi$ changes","meta":"statement · done · unverified","status":"done","tags":["GW231123PE2025","Varma2019","lalsuite"],"summary":"Over 8000 window prior draws, $\\log\\sqrt{\\det g^\\theta}$ falls with the network $\\langle h,h\\rangle$ at fixed distance (Spearman $-0.65$); edge-on orientations have median $\\langle h,h\\rangle$ 0.29 times that of the others, and the 20 largest $s$ have $\\langle h,h\\rangle$ at 0.5-16 % of the median. Controlled test: varying $\\psi$ alone at the 3 largest-$s$ points changes $\\langle h,h\\rangle$ by 40-80x and $\\tfrac12\\ln\\det g^\\theta$ with slope $-3.8$ to $-4.5$ per $\\ln\\langle h,h\\rangle$, near the $-9/2$ of nine directions each scaling as $1/\\langle h,h\\rangle$.","href":"../tasks/t03-mismatch-volume/results/r-t03-signal-norm-mechanism.md","box":"t03-mismatch-volume","x":239.0,"y":730.6,"w":158.0,"h":104.8},{"id":"r-t04-gwtc-merger-rank","title":"Among 171 GWTC events that NRSur7dq4 covers, GW231123 is the closest to edge-on at merger","meta":"figure · done · unverified","status":"done","tags":["GWTC21PE","GWTC3PE","GWTC4PE","GWTC5PE","GW231123PE2025","Varma2019","gwsurrogate"],"summary":"Over 171 events (1000 posterior samples each, all events of GWTC through 5.0 with $\\ge95\\,\\%$ of samples inside NRSur7dq4v2 at their own $f_{\\rm ref}$), GW231123 ranks 1st by median $|\\iota_Q(0)-90^\\circ|$ ($12.7^\\circ$; next $23.3^\\circ$) and by $P(|\\iota_Q(0)-90^\\circ|<20^\\circ)$ (0.83; next 0.42, median 0.09). The runners-up were already near edge-on at $f_{\\rm ref}$; GW231123 moves toward edge-on between $f_{\\rm ref}$ and merger with probability 0.995 (other events: median 0.46, max 0.80). Posterior only, no prior control.","href":"../tasks/t04-gwtc-merger-incl/results/r-t04-gwtc-merger-rank.md","box":"t04-gwtc-merger-incl","x":842.0,"y":457.3,"w":158.0,"h":109.4},{"id":"r-t05-waveform-model-dependence","title":"The edge-on-at-merger result depends on the waveform model of the posterior: median $\\lvert\\iota_Q(0)-90^\\circ\\rvert$ from $7.5^\\circ$ to $53^\\circ$","meta":"value · done · unverified","status":"done","tags":["GW231123PE2025"],"summary":"Evolving 2000 posterior samples of each other waveform model with NRSur7dq4v2, the median $\\lvert\\iota_Q(0)-90^\\circ\\rvert$ is $7.5^\\circ$ (XPHM-SpinTaylor), $21.4^\\circ$ (TPHM), $26.8^\\circ$ (SEOBNRv5PHM), $53.2^\\circ$ (XO4a), against $12.6^\\circ$ (NRSur7dq4) and $29.9^\\circ$ (prior). The line of sight is checked to match the model's own signal only for TPHM.","href":"../tasks/t05-other-wf-edge-on/results/r-t05-waveform-model-dependence.md","box":"t05-other-wf-edge-on","x":842.0,"y":645.8,"w":158.0,"h":92.4},{"id":"r-t07-leeway-band","title":"Frame leeway of a few degrees gives a waveform band comparable to the noise near merger at the GW231123 max-L parameters; it moves $\\iota_Q(0)$ by a few degrees a priori","meta":"value · done · unverified","status":"done","tags":["GW231123PE2025","GWOSC_GW231123","Varma2019","gwsurrogate","lalsuite","Kumar2025"],"summary":"At the NRSur7dq4 max-L sample, smooth frame rotations pinned at $-600\\,M$ with $\\sigma_\\omega=2,5,10,20^\\circ$ per node give a 5–95% strain band of 0.03–0.04, 0.08–0.09, 0.18–0.21, 0.38–0.43 of the peak strain. Whitened, the band near merger reaches 1.7–2.5 noise units at $5^\\circ$ and 3.2–4.3 at $10^\\circ$. The band is narrow after merger. $\\iota_Q(0)$ moves by a median 1.2, 3.5, 6.9, 12.4 deg. Coprecessing corrections at 3% and 0.1 rad add a band of about 0.04 of the peak and leave $\\iota_Q(0)$ unchanged.","href":"../tasks/t07-frame-leeway-pe/results/r-t07-leeway-band.md","box":"t07-frame-leeway-pe","x":239.0,"y":1092.8,"w":158.0,"h":132.4},{"id":"r-t07-nr-features","title":"Strongly precessing NR waveforms have a slowly moving precession axis with nutation and a monotonic coprecessing frequency; NRSur differs from them by up to $0.8$–$5.5^\\circ$ in the axis, and the S1 frame leeway at $\\sigma_\\omega\\ge5^\\circ$ moves the axis more than that","meta":"value · done · unverified","status":"done","tags":["SXSCatalog2025","sxs","OShaughnessy2011","Boyle2011","Varma2019","gwsurrogate","GW231123PE2025"],"summary":"Seven SXS runs with spins ~0.95 in-plane: the coprecessing axis moves slowly (tens of degrees over hundreds of M) with nutation at about twice the orbital frequency; omega22 rises monotonically. NRSur at the same parameters misses the nutation and differs by 0.8-5.5 deg in the axis angle from its merger direction, 0.7-6% in |h22|, 0.03-0.56 rad in phase over [-600,0] M. The S1 frame leeway gives 4.5 deg (median) at sigma_omega=2 deg and 10 deg at 5 deg, adds 100-200 M swings, and has a jump in axis speed at the -600 M pin.","href":"../tasks/t07-frame-leeway-pe/results/r-t07-nr-features.md","box":"t07-frame-leeway-pe","x":440.0,"y":1081.8,"w":158.0,"h":176.4},{"id":"r-t08-population-surprise","title":"Under the GWTC-5 population with O4 selection, a detected binary at GW231123's mass is at least as edge-on at merger with probability 0.07 (quaternion axis) or 0.06 (node plane)","meta":"value · done · unverified","status":"done","tags":["GW231123PE2025","Varma2019","gwsurrogate","Tenorio2026exceptionality"],"summary":"GWTC-5 default BBH population (GW231123 included), O4a+O4b found injections (FAR < 1/yr) with theta from NRSur7dq4 v1, GW231123 NRSur posterior reweighted to the population: p_edge = 0.067 (90% over draws 0.045-0.093) for theta_Q and 0.064 (0.043-0.090) for theta_plane. Selection suppresses edge-on at merger about threefold at this mass (theta < 20 deg: 0.10 detected vs 0.34 isotropic, both angles). Strongly waveform-dependent on the observed side: 0.038 (XPHM-ST) to 0.59 (XO4a) for theta_Q. The node-line angle theta_node was dropped (2026-12-02).","href":"../tasks/t08-population-surprise/results/r-t08-population-surprise.md","box":"t08-population-surprise","x":1244.0,"y":619.3,"w":158.0,"h":145.4},{"id":"r-t09-node-edge-on","title":"The plane of the four nodes of the strain at merger recovers the coprecessing frame; by it GW231123 (NRSur7dq4) is within 20 deg of edge-on with probability 0.82 against 0.33 a priori","meta":"figure · done · unverified","status":"done","tags":["GW231123PE2025","Varma2019","gwsurrogate"],"summary":"At $t=0$ the strain $h=h_+-ih_\\times$ of NRSur7dq4 (v1) has exactly four zeros on the sphere in all 95852 GW231123 posterior and prior samples. The normal of the best-fit plane through them agrees with the quaternion axis to $\\lvert\\hat n\\cdot\\hat z_{\\rm copr}\\rvert>0.99$, and $\\theta_{\\rm plane}$ (angle between the line of sight and that plane) equals $\\theta_Q=\\lvert\\iota_Q(0)-90^\\circ\\rvert$ to a median $0.5^\\circ$. NRSur7dq4 posterior: median $\\theta_{\\rm plane}=12.5^\\circ$, $P(\\theta_{\\rm plane}<20^\\circ)=0.82$ (prior 0.33); $\\theta_Q$: $13.1^\\circ$, 0.80. Other models: 0.01–0.97. The closest-node-line angle $\\theta_{\\rm node}$ was dropped as a definition of edge-on (2026-12-02).","href":"../tasks/t09-node-inclination/results/r-t09-node-edge-on.md","box":"t09-node-inclination","x":1043.0,"y":623.3,"w":158.0,"h":137.4},{"id":"r-t10-maxl-under-sur-tweaks","title":"The maximum-likelihood fit of GW231123 stays edge-on at merger under smooth tweaks of NRSur7dq4's internal fits as large as its errors against NR","meta":"value · done · unverified","status":"done","tags":["GW231123PE2025","GWOSC_GW231123","Varma2019","gwsurrogate","lalsuite","SXSCatalog2025","sxs"],"summary":"With NRSur7dq4's fits evaluated at displaced (q, spin) points per group (Gaussian-process width sigma, high-spin regime only), the max-L fit of GW231123 has iota_Q(t_peak) within 30 deg of edge-on for 40/40 tweaked models at sigma = 0.02, 0.05 and 0.1 (5-95%: 88-93, 88-94, 82-95 deg), and 36/40 at sigma = 0.2. Against seven high-spin SXS runs, NRSur7dq4's errors match sigma about 0.1 in the precession axis and 0.02-0.05 in the coprecessing (2,2) phase and amplitude. A face-on injection is recovered face-on (16-31 deg) by all 10 tweaked models.","href":"../tasks/t10-sur-internal-tweaks/results/r-t10-maxl-under-sur-tweaks.md","box":"t10-sur-internal-tweaks","x":239.0,"y":1361.3,"w":158.0,"h":121.4},{"id":"r-t12-novelty","title":"Novelty check (to 2026-12-02): the observation that GW231123 is edge-on at merger was stated qualitatively in Cheung et al. 2026; every quantitative result and method of t02–t10 was not found in the literature","meta":"statement · done · unverified","status":"done","tags":["Cheung:2026pky","LIGOScientific:2025rsn","Siegel:2025xgb","Bini:2026kwz","Zhu:2023fnf"],"summary":"Edge-on at merger, the flexibility explanation and the detection-volume argument appear first, qualitatively, in App. C of Cheung et al. 2026 (arXiv:2607.21834, the user's group); the waveform dependence of the inclination is known at f_ref only. Not found anywhere: the posterior-vs-prior numbers, the 171-event ranking, the metric-volume ratio, the population p, the node-plane angle, the perturbed-surrogate and frame-leeway robustness tests, and evolving other models' samples with NRSur7dq4.","href":"../tasks/t12-novelty-lit-check/results/r-t12-novelty.md","box":"t12-novelty-lit-check","x":38.0,"y":79.8,"w":158.0,"h":152.4}],"boxes":[{"id":"t01-merger-inclination","kicker":"task t01-merger-inclination","title":"Orbital inclination at peak strain from NRSur7dq4v2","style":"task","href":"../tasks/t01-merger-inclination/context.md","x":24.0,"y":254.0,"w":588.0,"h":233.0},{"id":"t02-posterior-inclination","kicker":"task t02-posterior-inclination","title":"Inclination vs time over the GW231123 NRSur posterior and prior","style":"task","href":"../tasks/t02-posterior-inclination/context.md","x":426.0,"y":495.0,"w":387.0,"h":171.0},{"id":"t03-mismatch-volume","kicker":"task t03-mismatch-volume","title":"Density of distinguishable waveforms vs inclination at merger","style":"task","href":"../tasks/t03-mismatch-volume/context.md","x":225.0,"y":674.0,"w":387.0,"h":331.0},{"id":"t04-gwtc-merger-incl","kicker":"task t04-gwtc-merger-incl","title":"Inclination at merger across the GWTC catalogue","style":"task","href":"../tasks/t04-gwtc-merger-incl/context.md","x":828.0,"y":400.0,"w":186.0,"h":181.0},{"id":"t05-other-wf-edge-on","kicker":"task t05-other-wf-edge-on","title":"Edge-on-ness at merger for the other waveform-model posteriors","style":"task","href":"../tasks/t05-other-wf-edge-on/context.md","x":828.0,"y":589.0,"w":186.0,"h":163.0},{"id":"t07-frame-leeway-pe","kicker":"task t07-frame-leeway-pe","title":"Edge-on at merger under waveform-systematics leeway in the precession frame and coprecessing modes","style":"task","href":"../tasks/t07-frame-leeway-pe/context.md","x":225.0,"y":1013.0,"w":387.0,"h":259.0},{"id":"t08-population-surprise","kicker":"task t08-population-surprise","title":"How surprising is the most massive BBH being edge-on at merger, under the LVK population with selection effects","style":"task","href":"../tasks/t08-population-surprise/context.md","x":1230.0,"y":550.0,"w":186.0,"h":229.0},{"id":"t09-node-inclination","kicker":"task t09-node-inclination","title":"Edge-on angle at merger from the nodes of the strain on the sphere","style":"task","href":"../tasks/t09-node-inclination/context.md","x":1029.0,"y":566.0,"w":186.0,"h":209.0},{"id":"t10-sur-internal-tweaks","kicker":"task t10-sur-internal-tweaks","title":"Edge-on at merger under smooth tweaks of NRSur7dq4's internal fits: maximum-likelihood waveforms of perturbed surrogates","style":"task","href":"../tasks/t10-sur-internal-tweaks/context.md","x":225.0,"y":1280.0,"w":186.0,"h":217.0},{"id":"t12-novelty-lit-check","kicker":"task t12-novelty-lit-check","title":"Literature check: is the project's work novel?","style":"task","href":"../tasks/t12-novelty-lit-check/context.md","x":24.0,"y":24.0,"w":186.0,"h":222.0}],"edges":[{"a":"r-t01-peak-ambiguity","b":"r-t01-ml-inclination-vs-time","k":"dep","d":"M397.4 348.0 C409.2 348.3 421.5 348.6 433.5 348.9 L439.7 349.0"},{"a":"r-t01-nrsur-extrapolation","b":"r-t01-peak-ambiguity","k":"dep","d":"M196.4 400.6 C208.3 395.1 220.7 389.5 232.8 384.1 L238.7 381.4"},{"a":"r-t01-beaming-offset","b":"r-t02-inclination-bands","k":"dep","d":"M364.6 473.3 C393.1 495.3 429.9 523.8 460.3 547.4 L465.2 551.1"},{"a":"r-t01-peak-ambiguity","b":"r-t02-inclination-bands","k":"dep","d":"M397.3 377.7 C402.4 381.9 407.1 386.7 411.0 392.0 C437.4 428.4 406.6 451.5 426.0 492.0 C435.7 512.2 450.9 531.2 466.1 547.1 L470.4 551.5"},{"a":"r-t02-inclination-bands","b":"r-t02-near-edge-on-at-merger","k":"dep","d":"M598.4 595.9 C610.2 596.5 622.5 597.1 634.5 597.8 L640.7 598.1"},{"a":"r-t03-signal-norm-mechanism","b":"r-t03-edge-on-metric-volume","k":"dep","d":"M397.4 789.7 C409.2 790.7 421.5 791.8 433.5 792.8 L439.7 793.3"},{"a":"r-t01-nrsur-extrapolation","b":"r-t03-s-vs-inclination-figure","k":"dep","d":"M120.3 473.5 C126.4 549.4 148.4 724.3 225.0 846.0 C227.9 850.7 231.3 855.2 234.8 859.6 L238.8 864.3"},{"a":"r-t01-nrsur-extrapolation","b":"r-t03-signal-norm-mechanism","k":"dep","d":"M139.5 473.5 C174.1 533.8 242.5 653.1 283.6 724.7 L286.7 730.2"},{"a":"r-t02-near-edge-on-at-merger","b":"r-t04-gwtc-merger-rank","k":"dep","d":"M799.4 566.6 C811.3 561.1 823.7 555.5 835.8 550.1 L841.7 547.4"},{"a":"r-t02-near-edge-on-at-merger","b":"r-t05-waveform-model-dependence","k":"dep","d":"M799.4 637.4 C811.3 642.9 823.7 648.5 835.8 653.9 L841.7 656.6"},{"a":"r-t01-nrsur-extrapolation","b":"r-t07-leeway-band","k":"dep","d":"M120.2 473.6 C126.8 567.1 150.5 817.1 225.0 1010.0 C235.2 1036.5 250.2 1063.5 265.2 1087.1 L268.6 1092.4"},{"a":"r-t07-leeway-band","b":"r-t07-nr-features","k":"dep","d":"M397.4 1163.3 C409.2 1164.0 421.5 1164.7 433.5 1165.3 L439.7 1165.7"},{"a":"r-t09-node-edge-on","b":"r-t08-population-surprise","k":"dep","d":"M1201.3 692.0 C1213.2 692.0 1225.5 692.0 1237.5 692.0 L1243.7 692.0"},{"a":"r-t05-waveform-model-dependence","b":"r-t09-node-edge-on","k":"dep","d":"M1000.4 692.0 C1012.2 692.0 1024.5 692.0 1036.5 692.0 L1042.7 692.0"},{"a":"r-t01-nrsur-extrapolation","b":"r-t10-maxl-under-sur-tweaks","k":"dep","d":"M120.6 473.6 C130.8 616.5 170.3 1125.2 225.0 1277.0 C234.9 1304.4 250.6 1332.0 266.3 1355.6 L269.8 1360.9"}],"legend":"used by","labels":{"superseded":"superseded by","verified":"verified by"},"colours":{"active":["dbeafe","1d4ed8"],"done":["dcfce7","15803d"],"paused":["fef9c3","a16207"],"failed":["fee2e2","b91c1c"],"superseded":["e5e7eb","4b5563"],"abandoned":["e5e7eb","4b5563"]},"linkLabel":"Open file","onlyUrls":false}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('opsci-graph-data').textContent);
+var C=D.colours,NS='http://www.w3.org/2000/svg';
+var view=document.getElementById('view'),world=document.getElementById('world'),svg=document.getElementById('edges');
+var P=document.getElementById('panel'),mini=document.getElementById('mini');
+var BADGE={'public':'#15803d','soft private':'#b45309','hard private':'#7f1d1d','not published':'#595959'};
+var byId={},boxById={},UP={},DOWN={},sel=null,focus=false,hidden={},lineage=null;
+world.style.width=D.W+'px';world.style.height=D.H+'px';svg.setAttribute('width',D.W);svg.setAttribute('height',D.H);
+function el(tag,cls,parent,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
+function place(e,o){e.style.left=o.x+'px';e.style.top=o.y+'px';e.style.width=o.w+'px';e.style.height=o.h+'px'}
+function stat(s){return C[s]?s:'active'}
+function badge(parent,b){var s=el('span','badge',parent,b);s.style.background=BADGE[b]||'#555';return s}
+function tint(hex,a){var n=parseInt(hex,16),r=n>>16,g=(n>>8)&255,b=n&255;function m(c){return Math.round(255-(255-c)*a)}return 'rgb('+m(r)+','+m(g)+','+m(b)+')'}
+function link(x){return x.url||(D.onlyUrls?null:x.href)||null}
+// In the Notion app on iPad and iPhone a link from an HTML block opens the browser (notion://
+// links do nothing): the sync lists the pages as native links under the block instead.
+var UA=navigator.userAgent,MOBILE=['iPad','iPhone','iPod'].some(function(w){return UA.indexOf(w)>=0})||(UA.indexOf('Macintosh')>=0&&navigator.maxTouchPoints>1);
+function rel(map,a,b){(map[a]=map[a]||[]).push(b)}
+// boxes, under the arrows
+D.boxes.forEach(function(b){boxById[b.id]=b;var e=el('div','box'+(b.style==='brainstorm'?' brain':''));world.insertBefore(e,svg);place(e,b);
+  var h=el('div','hd',e),u=link(b),k=u?el('a',null,h):h;if(u){k.href=u;k.target=D.linkTarget||'_blank';k.rel='noopener';k.title=D.linkLabel}
+  el('b',null,k,b.kicker);if(b.badge){h.appendChild(document.createTextNode(' '));badge(h,b.badge)}
+  if(b.title){el('br',null,h);el('i',null,h,b.title)}b.el=e;
+  if(u)k.addEventListener('pointerdown',function(ev){ev.stopPropagation()})});
+// arrows
+var defs=document.createElementNS(NS,'defs');defs.innerHTML='<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker>';svg.appendChild(defs);
+D.edges.forEach(function(e){var p=document.createElementNS(NS,'path');p.setAttribute('d',e.d);p.setAttribute('fill','none');p.setAttribute('stroke','#8a8a8a');p.setAttribute('stroke-width','1');
+  if(e.k in D.labels)p.setAttribute('stroke-dasharray','4 3');
+  if(e.k==='related')p.setAttribute('stroke-dasharray','1.5 2.5');else p.setAttribute('marker-end','url(#ah)');
+  svg.appendChild(p);e.el=p;
+  if(e.lp){e.lel=el('div','lp',world,D.labels[e.k]);e.lel.style.left=e.lp[0]+'px';e.lel.style.top=e.lp[1]+'px'}
+  if(e.k!=='related'){rel(UP,e.b,e.a);rel(DOWN,e.a,e.b)}});
+// cards
+var moved=false;
+D.cards.forEach(function(c){byId[c.id]=c;var s=stat(c.status),col=C[s],e=el('div','card',world);place(e,c);
+  if(c.rank==='premise')e.classList.add('premise');if(c.verification)e.classList.add('verif');if(s==='abandoned')e.classList.add('aband');if(c.at_risk)e.classList.add('risk');
+  if(!c.at_risk)e.style.borderColor=c.rank==='premise'?'#c7c7c7':'#'+col[1];
+  if(c.rank==='milestone'&&!c.at_risk){e.style.borderWidth='2px';e.style.background=tint(col[0],.45)}
+  var bar=el('div','bar',e);bar.style.background='#'+col[1];if(c.rank==='premise')bar.style.opacity=.4;
+  el('div','id',e,c.id);if(c.title)el('div','t',e,c.title);if(c.meta)el('div','m',e,c.meta);
+  if(c.tags&&c.tags.length)el('div','g',e,'['+c.tags.join(', ')+']');if(c.badge){badge(e,c.badge);e.classList.add('hasb')}
+  c.el=e;if(c.box){rel(UP,c.id,c.box);rel(DOWN,c.box,c.id)}
+  e.addEventListener('click',function(ev){ev.stopPropagation();if(!moved)select(c)});
+  e.addEventListener('dblclick',function(ev){ev.stopPropagation();var u=link(c);if(u)window.open(u,'_blank','noopener')})});
+// the text of a card was measured by LaTeX; a browser font may need more room: shrink it, then grow the card
+function fitCards(){D.cards.forEach(function(c){var e=c.el,s=10;e.classList.remove('grow');e.style.fontSize='';
+  while(e.scrollHeight>e.clientHeight+1&&s>7){s-=0.5;e.style.fontSize=s+'px'}
+  if(e.scrollHeight>e.clientHeight+1)e.classList.add('grow')})}
+fitCards();
+// status filters
+var chips=document.getElementById('chips');
+Object.keys(C).forEach(function(s){if(!D.cards.some(function(c){return stat(c.status)===s}))return;
+  var ch=el('span','chip',chips);var i=el('i',null,ch);i.style.background='#'+C[s][1];ch.appendChild(document.createTextNode(s));
+  ch.title='Show or hide '+s+' cards';ch.onclick=function(){hidden[s]=!hidden[s];ch.classList.toggle('off',!!hidden[s]);refresh()}});
+// lineage
+function walk(start,map){var seen={},todo=[start];while(todo.length){var x=todo.pop();(map[x]||[]).forEach(function(y){if(!seen[y]){seen[y]=1;todo.push(y)}})}return seen}
+function refresh(){
+  D.cards.forEach(function(c){var off=!!hidden[stat(c.status)],out=lineage&&!lineage[c.id];
+    c.el.classList.toggle('dim',off||(!!out&&!focus));c.el.classList.toggle('gone',!!out&&focus);c.el.classList.toggle('sel',sel===c)});
+  D.boxes.forEach(function(b){var out=lineage&&!lineage[b.id]&&!D.cards.some(function(c){return c.box===b.id&&lineage[c.id]});
+    b.el.classList.toggle('dim',!!out&&!focus);b.el.classList.toggle('gone',!!out&&focus)});
+  D.edges.forEach(function(e){function vis(i){var c=byId[i];if(c&&hidden[stat(c.status)])return false;return !lineage||!!lineage[i]}
+    var on=vis(e.a)&&vis(e.b);e.el.setAttribute('opacity',on?1:(focus&&lineage?0:.13));if(e.lel)e.lel.style.opacity=on?1:(focus&&lineage?0:.13)});
+  drawMini()}
+function select(c){sel=c;var up=walk(c.id,UP),dn=walk(c.id,DOWN);lineage={};lineage[c.id]=1;
+  for(var k in up)lineage[k]=1;for(var k2 in dn)lineage[k2]=1;refresh();showPanel(c)}
+function clear(){sel=null;lineage=null;P.style.display='none';refresh()}
+function showPanel(c){P.innerHTML='';var x=el('button','x',P,'×');x.title='Close';x.onclick=clear;
+  el('div','pid',P,c.id);el('h3',null,P,c.title||c.id);if(c.meta)el('div','meta',P,c.meta);
+  var u=link(c);if(u){var a=el('a','open',P,D.linkLabel+' \u2197');a.href=u;a.target=D.linkTarget||'_blank';a.rel='noopener'}
+  if(u&&D.onlyUrls&&MOBILE)el('p','hint',P,'In the Notion app, this button opens the browser. To stay in the app, open \u201cPages in this graph\u201d under the graph.');
+  if(c.summary)el('p',null,P,c.summary);if(c.tags&&c.tags.length)el('p',null,P,'Uses: '+c.tags.join(', '));
+  list('Rests on',(UP[c.id]||[]));list(D.legend?D.legend.charAt(0).toUpperCase()+D.legend.slice(1):'Used by',(DOWN[c.id]||[]));
+  P.style.display='block';math(P)}
+function list(t,ids){ids=ids.filter(function(i){return byId[i]||boxById[i]});if(!ids.length)return;el('b','h',P,t);var ul=el('ul',null,P);
+  ids.forEach(function(i){var a=el('a',null,el('li',null,ul),i);a.onclick=function(){if(byId[i]){select(byId[i]);centerOn(byId[i])}else centerOn(boxById[i])}})}
+// pan and zoom
+var k=1,tx=0,ty=0,raf=0;
+function apply(){world.style.transform='translate('+tx+'px,'+ty+'px) scale('+k+')';if(!raf)raf=requestAnimationFrame(function(){raf=0;drawMini()})}
+function zoomAt(f,px,py){var nk=Math.min(4,Math.max(0.02,k*f));tx=px-(px-tx)*nk/k;ty=py-(py-ty)*nk/k;k=nk;apply()}
+function size(){return view.getBoundingClientRect()}
+function fit(){var r=size();k=Math.min(r.width/D.W,r.height/D.H)*0.97;tx=(r.width-D.W*k)/2;ty=(r.height-D.H*k)/2;apply()}
+function first(){var r=size();k=Math.min(1,r.width/D.W);tx=Math.max(0,(r.width-D.W*k)/2);ty=Math.max(0,(r.height-D.H*k)/2);apply()}
+function centerOn(o){var r=size();if(k<0.8)k=0.9;var w=r.width-(P.style.display==='block'?P.offsetWidth:0);tx=w/2-(o.x+o.w/2)*k;ty=r.height/2-(o.y+o.h/2)*k;apply()}
+view.addEventListener('wheel',function(e){e.preventDefault();var r=size(),dy=e.deltaMode?e.deltaY*30:e.deltaY;zoomAt(Math.exp(-dy*0.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+var pts={},start=null;
+view.addEventListener('pointerdown',function(e){pts[e.pointerId]=[e.clientX,e.clientY];moved=false;start=[e.clientX,e.clientY];view.classList.add('drag')});
+window.addEventListener('pointermove',function(e){var p=pts[e.pointerId];if(!p)return;var ids=Object.keys(pts);
+  if(ids.length===1){tx+=e.clientX-p[0];ty+=e.clientY-p[1];if(Math.abs(e.clientX-start[0])+Math.abs(e.clientY-start[1])>4)moved=true;pts[e.pointerId]=[e.clientX,e.clientY];apply()}
+  else if(ids.length===2){var o=pts[ids[0]===String(e.pointerId)?ids[1]:ids[0]],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]),r=size();
+    pts[e.pointerId]=[e.clientX,e.clientY];moved=true;if(d0>0)zoomAt(d1/d0,(e.clientX+o[0])/2-r.left,(e.clientY+o[1])/2-r.top)}});
+function lift(e){delete pts[e.pointerId];if(!Object.keys(pts).length)view.classList.remove('drag')}
+window.addEventListener('pointerup',lift);window.addEventListener('pointercancel',lift);
+view.addEventListener('click',function(){if(!moved&&sel)clear()});
+document.getElementById('fit').onclick=fit;
+document.getElementById('zin').onclick=function(){var r=size();zoomAt(1.25,r.width/2,r.height/2)};
+document.getElementById('zout').onclick=function(){var r=size();zoomAt(0.8,r.width/2,r.height/2)};
+var fb=document.getElementById('focus');fb.onclick=function(){focus=!focus;fb.classList.toggle('on',focus);refresh()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.activeElement!==q)clear()});
+// search
+var q=document.getElementById('q'),hits=[],hi=-1;
+q.addEventListener('input',function(){var s=q.value.trim().toLowerCase();hits=[];hi=-1;
+  D.cards.forEach(function(c){var m=!!s&&(c.id.toLowerCase().indexOf(s)>=0||(c.title||'').toLowerCase().indexOf(s)>=0);c.el.classList.toggle('hit',m);if(m)hits.push(c)})});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&hits.length){hi=(hi+1)%hits.length;centerOn(hits[hi])}
+  if(e.key==='Escape'){q.value='';q.dispatchEvent(new Event('input'))}});
+// minimap
+var MW=110,MH=Math.max(30,Math.min(110,MW*D.H/D.W)),ms=Math.min(MW/D.W,MH/D.H),dpr=window.devicePixelRatio||1;
+mini.width=Math.round(D.W*ms*dpr);mini.height=Math.round(D.H*ms*dpr);mini.style.width=D.W*ms+'px';mini.style.height=D.H*ms+'px';
+function drawMini(){var r=size(),g=mini.getContext('2d');
+  mini.style.display=(D.W*k<=r.width+1&&D.H*k<=r.height+1)?'none':'block';
+  g.setTransform(dpr*ms,0,0,dpr*ms,0,0);g.clearRect(0,0,D.W,D.H);
+  g.fillStyle='#ececec';D.boxes.forEach(function(b){g.fillRect(b.x,b.y,b.w,b.h)});
+  D.cards.forEach(function(c){var s=stat(c.status);g.globalAlpha=c.el.classList.contains('dim')||c.el.classList.contains('gone')?.2:1;g.fillStyle='#'+C[s][1];g.fillRect(c.x,c.y,c.w,c.h)});
+  g.globalAlpha=1;g.strokeStyle='#dc2626';g.lineWidth=2/ms;g.strokeRect(-tx/k,-ty/k,r.width/k,r.height/k)}
+function jump(e){var b=mini.getBoundingClientRect(),r=size(),x=(e.clientX-b.left)/ms,y=(e.clientY-b.top)/ms;tx=r.width/2-x*k;ty=r.height/2-y*k;apply()}
+var mdrag=false;mini.addEventListener('pointerdown',function(e){mdrag=true;jump(e);e.stopPropagation()});
+window.addEventListener('pointermove',function(e){if(mdrag)jump(e)});window.addEventListener('pointerup',function(){mdrag=false});
+// $LaTeX$ in titles, when KaTeX can be loaded
+function math(root){if(window.renderMathInElement)renderMathInElement(root,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}
+function load(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s)}
+if(D.cards.concat(D.boxes).some(function(x){return /\$[^$]+\$/.test((x.title||'')+(x.summary||''))})){
+  var css=document.createElement('link');css.rel='stylesheet';css.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';document.head.appendChild(css);
+  load('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',function(){load('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js',function(){math(world);fitCards()})})}
+window.addEventListener('resize',drawMini);
+first();refresh();
+})();
+</script>
+</body></html>

@@ -7,6 +7,11 @@ established, not the plots and numbers of debugging runs. Each result has its ow
 here, `<result-id>.md`, with a `type: result` header (fields: `tasks/README.md`). This page
 is generated from those headers. What each result rests on, across the project: [the claims graph](../../../map/claims.md).
 
+The part of the claims graph around this task's results: what they rest on and what
+uses them.
+
+![Claims graph of this task](claims.svg)
+
 ## r-t01-beaming-offset: $\iota_E$ (direction of maximum emission) contains a beaming offset from the odd-$m$ modes
 
 *statement · done · unverified*
@@ -54,7 +59,7 @@ Every inclination in this project comes from NRSur7dq4v2 (and NRSur7dq4 as a cro
 | task | [t01-merger-inclination](../context.md) |
 | rests on | [t01-merger-inclination](../context.md) |
 | uses | [@Ravishankar2026], [@Varma2019], [@GW231123PE2025] |
-| used by | [r-t01-ml-inclination-vs-time](r-t01-ml-inclination-vs-time.md), [r-t01-peak-ambiguity](r-t01-peak-ambiguity.md), [r-t02-inclination-bands](../../t02-posterior-inclination/results/r-t02-inclination-bands.md), [r-t02-near-edge-on-at-merger](../../t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md), [r-t03-edge-on-metric-volume](../../t03-mismatch-volume/results/r-t03-edge-on-metric-volume.md), [r-t03-s-vs-inclination-figure](../../t03-mismatch-volume/results/r-t03-s-vs-inclination-figure.md), [r-t03-signal-norm-mechanism](../../t03-mismatch-volume/results/r-t03-signal-norm-mechanism.md) |
+| used by | [r-t01-ml-inclination-vs-time](r-t01-ml-inclination-vs-time.md), [r-t01-peak-ambiguity](r-t01-peak-ambiguity.md), [r-t02-inclination-bands](../../t02-posterior-inclination/results/r-t02-inclination-bands.md), [r-t02-near-edge-on-at-merger](../../t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md), [r-t03-edge-on-metric-volume](../../t03-mismatch-volume/results/r-t03-edge-on-metric-volume.md), [r-t03-s-vs-inclination-figure](../../t03-mismatch-volume/results/r-t03-s-vs-inclination-figure.md), [r-t03-signal-norm-mechanism](../../t03-mismatch-volume/results/r-t03-signal-norm-mechanism.md), [r-t04-gwtc-merger-rank](../../t04-gwtc-merger-incl/results/r-t04-gwtc-merger-rank.md), [r-t07-leeway-band](../../t07-frame-leeway-pe/results/r-t07-leeway-band.md), [r-t10-maxl-under-sur-tweaks](../../t10-sur-internal-tweaks/results/r-t10-maxl-under-sur-tweaks.md) |
 | full description | [r-t01-nrsur-extrapolation](r-t01-nrsur-extrapolation.md) |
 
 ## r-t01-peak-ambiguity: The time of peak strain $t^*$ is unstable for GW231123: $|h|$ has three near-equal peaks
@@ -71,6 +76,6 @@ For the ML sample, $|h_+ - i h_\times|$ along the line of sight has three peaks 
 | code | [`tasks/t01-merger-inclination/S3/peak_candidates.py`](../S3/peak_candidates.py) |
 | task | [t01-merger-inclination](../context.md) |
 | rests on | [r-t01-nrsur-extrapolation](r-t01-nrsur-extrapolation.md) |
-| used by | [r-t01-ml-inclination-vs-time](r-t01-ml-inclination-vs-time.md), [r-t02-inclination-bands](../../t02-posterior-inclination/results/r-t02-inclination-bands.md), [r-t02-near-edge-on-at-merger](../../t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md) |
+| used by | [r-t01-ml-inclination-vs-time](r-t01-ml-inclination-vs-time.md), [r-t02-inclination-bands](../../t02-posterior-inclination/results/r-t02-inclination-bands.md), [r-t02-near-edge-on-at-merger](../../t02-posterior-inclination/results/r-t02-near-edge-on-at-merger.md), [r-t04-gwtc-merger-rank](../../t04-gwtc-merger-incl/results/r-t04-gwtc-merger-rank.md) |
 | evidence | [`tasks/t01-merger-inclination/S3/provenance.yaml`](../S3/provenance.yaml) |
 | full description | [r-t01-peak-ambiguity](r-t01-peak-ambiguity.md) |

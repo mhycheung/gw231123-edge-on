@@ -1,0 +1,23 @@
+result: r-t08-population-surprise
+src_commit: see the commit that adds this file (code at 10f3b6c plus the S3 edits committed with it)
+environment_lock: pixi.lock
+commands:
+  - pixi run python tasks/t08-population-surprise/S1/select_injections.py data/t08-population-surprise/inj/samples-rpo4ab-1366933504-55469568-clipped.hdf data/t08-population-surprise/S1
+  - "S2 at IAS: tasks/t08-population-surprise/S2/ias_worker.sh and S2/typhon.sbatch (see S2/run.md)"
+  - pixi run python tasks/t08-population-surprise/S3/analysis.py POPSUMMARY TAG tasks/t08-population-surprise/S3 2026-12-02 --n-draw 400 --n-obs 50 [--no-reweight | --fixed-theta-deg 20 | --s2 data/t08-population-surprise/S2/found_M128_phase-35_sorted | --label C00:<model>]
+  - pixi run python tasks/t08-population-surprise/S3/plots.py POPSUMMARY TAG tasks/t08-population-surprise/S3 2026-12-02  # theta_Q and theta_plane plots (theta_node dropped 2026-12-02)
+inputs:
+  - path: data/t08-population-surprise/inj/samples-rpo4ab-1366933504-55469568-clipped.hdf
+    source: https://zenodo.org/records/19500064
+    sha256: d5d28b7712097251dab554af317984bc6e571222984c1b01f8ba13d5876c0d09
+  - path: data/t08-population-surprise/pop/popsummary_files/gwtc5_updated_default_mmax_mass_TwoPeakBrokenPowerLawSmoothedMassDistribution_redshift_PowerLawRedshift_magnitude_iid_spin_magnitude_gaussian_tilt_iid_spin_orientation_popsummary_result.h5
+    source: https://zenodo.org/records/20292639 (popsummary_files.tar.gz)
+    sha256: aa159c4259ccdbb9140d4ab65382095f4744ef42d7531dc727f19e75d19ef048
+  - path: data/t08-population-surprise/pop/o4a_dr/BBHMassSpinRedshift_BrokenPowerLawTwoPeaks_GaussianComponentSpins_PowerLawRedshift.h5
+    source: https://zenodo.org/records/20292639 (GWTC-4.0-aux.tar.gz)
+    sha256: 80ba79716f5ba6e9fd8c8765cf1cc102dbf63f33afd5dfd49ee5f6797a1253ec
+  - path: data/t01-merger-inclination/posterior_samples.h5
+    source: https://zenodo.org/records/17437902
+    sha256: f9f4a6394ad836b20165ae02d98639f0bda9ac159616b51eb2cffd37ea0d2fea
+  - path: data/t09-node-inclination/chunks
+    source: task t09-node-inclination S1

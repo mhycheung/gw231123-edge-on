@@ -7,6 +7,11 @@ established, not the plots and numbers of debugging runs. Each result has its ow
 here, `<result-id>.md`, with a `type: result` header (fields: `tasks/README.md`). This page
 is generated from those headers. What each result rests on, across the project: [the claims graph](../../../map/claims.md).
 
+The part of the claims graph around this task's results: what they rest on and what
+uses them.
+
+![Claims graph of this task](claims.svg)
+
 ## r-t02-inclination-bands: Credible bands of $\iota_Q(t)$ and $\iota_E(t)$ over the GW231123 posterior and prior
 
 *figure · done · unverified*
@@ -43,5 +48,6 @@ Over the 18185 C00:NRSur7dq4 posterior samples, the median $|\iota_Q - 90^\circ|
 | task | [t02-posterior-inclination](../context.md) |
 | rests on | [r-t02-inclination-bands](r-t02-inclination-bands.md), [r-t01-nrsur-extrapolation](../../t01-merger-inclination/results/r-t01-nrsur-extrapolation.md), [r-t01-peak-ambiguity](../../t01-merger-inclination/results/r-t01-peak-ambiguity.md) |
 | uses | [@GW231123PE2025], [@Ravishankar2026] |
+| used by | [r-t04-gwtc-merger-rank](../../t04-gwtc-merger-incl/results/r-t04-gwtc-merger-rank.md), [r-t05-waveform-model-dependence](../../t05-other-wf-edge-on/results/r-t05-waveform-model-dependence.md), [r-t08-population-surprise](../../t08-population-surprise/results/r-t08-population-surprise.md), [r-t09-node-edge-on](../../t09-node-inclination/results/r-t09-node-edge-on.md) |
 | evidence | [`tasks/t02-posterior-inclination/S3/provenance.yaml`](../S3/provenance.yaml) |
 | full description | [r-t02-near-edge-on-at-merger](r-t02-near-edge-on-at-merger.md) |

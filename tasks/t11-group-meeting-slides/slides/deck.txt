@@ -1,0 +1,5 @@
+# Parts of the stitched deck, one folder name of slides/parts/ per line, in talk order.
+title
+sphere
+gw231123
+figs

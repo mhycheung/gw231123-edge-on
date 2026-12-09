@@ -1,7 +1,13 @@
 % Works and software this project actually uses. Documents cite them as [@key].
 % Software entries give the version and, where there is one, the DOI.
+% Give each entry what the project site needs to link it: `doi` (or `url`), and for an arXiv
+% paper `eprint`, `archivePrefix = {arXiv}` and `primaryClass`; `collaboration` for a
+% collaboration paper. A `usage` field (ignored by BibTeX styles) says in a few words how the
+% project uses the work, for example `usage = {The detector noise model of every injection.}`;
+% the site shows it in its citations table.
 
 @article{Ravishankar2026,
+  usage = {NRSur7dq4v2, the surrogate that evolves posterior samples to merger for $\iota_Q$ (t01, t02, t04, t05)},
   author  = {Ravishankar, Abhishek and Varma, Vijay and Field, Scott E. and Mitman, Keefe and Deppe, Nils and Stein, Leo C. and Boyle, Michael and Scheel, Mark A.},
   title   = {{NRSur7dq4v2: A multi-domain precessing surrogate model with improved accuracy}},
   year    = {2026},
@@ -10,6 +16,7 @@
 }
 
 @article{Varma2019,
+  usage = {NRSur7dq4, the precessing surrogate behind every inclination at merger, and its training range},
   author  = {Varma, Vijay and Field, Scott E. and Scheel, Mark A. and Blackman, Jonathan and Gerosa, Davide and Stein, Leo C. and Kidder, Lawrence E. and Pfeiffer, Harald P.},
   title   = {{Surrogate models for precessing binary black hole simulations with unequal masses}},
   journal = {Phys. Rev. Research},
@@ -22,15 +29,18 @@
 }
 
 @misc{GW231123PE2025,
+  usage = {GW231123 posterior samples of every waveform label, PSDs, and the glitch-subtracted H1 frame},
+  doi = {10.5281/zenodo.17437902},
   author    = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
   title     = {{GW231123: a Binary Black Hole Merger with Total Mass 190-265 Msun}},
   publisher = {Zenodo},
   year      = {2025},
-  note      = {Data release, version of 2025-10-28, file posterior\_samples.tar.gz, label C00:NRSur7dq4},
+  note      = {Data release, version of 2025-10-28, files posterior\_samples.tar.gz (label C00:NRSur7dq4) and H1\_subtracted\_frame.tar.gz (t07)},
   url       = {https://zenodo.org/records/17437902}
 }
 
 @software{gwsurrogate,
+  usage = {software that evaluates NRSur7dq4 and NRSur7dq4v2},
   author  = {Field, Scott E. and Varma, Vijay and others},
   title   = {{gwsurrogate}},
   version = {1.2.0},
@@ -38,6 +48,7 @@
 }
 
 @software{lalsuite,
+  usage = {lalsimulation waveforms of the other models and spin conversions},
   author    = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
   title     = {{LVK Algorithm Library - LALSuite}},
   version   = {lal 7.7.0, lalsimulation 6.2.0},
@@ -45,8 +56,193 @@
 }
 
 @misc{LALWaveformData,
+  usage = {the NRSur7dq4 v1.0 data file used by lalsimulation},
+  doi = {10.5281/zenodo.14999310},
   title     = {{LALSuite waveform data}},
   publisher = {Zenodo},
   note      = {file NRSur7dq4\_v1.0.h5},
   url       = {https://zenodo.org/records/14999310}
+}
+
+@misc{GWTC21PE,
+  usage = {posterior samples of the GWTC events in the catalogue survey (t04)},
+  author = {{LIGO Scientific Collaboration and Virgo Collaboration}},
+  title = {{GWTC-2.1} parameter estimation data release (v2)},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.6513631},
+  url = {https://zenodo.org/records/6513631},
+}
+
+@misc{GWTC3PE,
+  usage = {posterior samples of the GWTC events in the catalogue survey (t04)},
+  author = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
+  title = {{GWTC-3} parameter estimation data release (v2)},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.8177023},
+  url = {https://zenodo.org/records/8177023},
+}
+
+@misc{GWTC4PE,
+  usage = {posterior samples of the GWTC events in the catalogue survey (t04)},
+  author = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
+  title = {{GWTC-4.1} parameter estimation data release},
+  howpublished = {Zenodo},
+  doi = {10.5281/zenodo.20275769},
+  url = {https://zenodo.org/records/20275769},
+}
+
+@misc{GWTC5PE,
+  usage = {posterior samples of the GWTC events in the catalogue survey (t04)},
+  doi = {10.5281/zenodo.20348005},
+  author = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
+  title = {{GWTC-5.0} parameter estimation data release},
+  howpublished = {Zenodo},
+  note = {records 20348005 and 20348006},
+  url = {https://zenodo.org/records/20348005},
+}
+
+@article{Kumar2025,
+  author  = {Kumar, Sumit and Melching, Max and Ohme, Frank},
+  title   = {{Accounting for the Known Unknowns: A Parametric Framework to Incorporate Systematic Waveform Errors in Gravitational-Wave Parameter Estimation}},
+  year    = {2025},
+  eprint  = {2502.17400},
+  archivePrefix = {arXiv},
+  doi     = {10.1103/nkq9-zh2y},
+  usage   = {t07: the scale of the placeholder coprecessing-mode widths ($\sigma_A=0.03$, $\sigma_\phi=0.1$ rad), taken from their signal-frame waveform-error priors; amplitude-distance degeneracy}
+}
+
+@misc{GWOSC_GW231123,
+  author  = {{LIGO Scientific Collaboration and Virgo Collaboration and KAGRA Collaboration}},
+  title   = {{GWOSC event GW231123\_135430, O4a strain data, 4 kHz}},
+  howpublished = {Gravitational Wave Open Science Center},
+  year    = {2025},
+  url     = {https://gwosc.org/eventapi/json/event/GW231123_135430/v3/},
+  usage   = {t07: L1 strain (and unsubtracted H1 strain as a control) for the whitened plots}
+}
+
+@article{SXSCatalog2025,
+  author  = {Scheel, Mark A. and others},
+  title   = {{The SXS Collaboration's third catalog of binary black hole simulations}},
+  journal = {Class. Quantum Grav.},
+  volume  = {42},
+  pages   = {195017},
+  year    = {2025},
+  eprint  = {2505.13378},
+  archivePrefix = {arXiv},
+  doi     = {10.1088/1361-6382/adfd34},
+  usage   = {t07 S1b: the NR waveforms and horizon data of SXS:BBH:4048, 4044, 4051, 4046, 4055, 4019, 4285 (catalog tag v3.0.0), used to find the qualitative features of strongly precessing waveforms and the NR-NRSur differences}
+}
+
+@software{sxs,
+  author  = {Boyle, Michael and others},
+  title   = {{sxs}},
+  version = {2026.0.0},
+  url     = {https://github.com/sxs-collaboration/sxs},
+  usage   = {t07 S1b: downloads the SXS waveforms and horizons; `to_coprecessing_frame` computes the coprecessing frame of NR, NRSur and leeway waveforms alike}
+}
+
+@article{OShaughnessy2011,
+  author  = {O'Shaughnessy, R. and others},
+  title   = {{Efficient asymptotic frame selection for binary black hole spacetimes using asymptotic radiation}},
+  year    = {2011},
+  eprint  = {1109.5224},
+  archivePrefix = {arXiv},
+  usage   = {t07 S1b: the coprecessing axis as the dominant eigenvector of $\langle L_{(a}L_{b)}\rangle$ (the method behind sxs's coprecessing frame)}
+}
+
+@article{Boyle2011,
+  author  = {Boyle, Michael and Owen, Robert and Pfeiffer, Harald P.},
+  title   = {{A geometric approach to the precession of compact binaries}},
+  year    = {2011},
+  eprint  = {1110.2965},
+  archivePrefix = {arXiv},
+  usage   = {t07 S1b: the minimal-rotation condition that fixes the rotation about the coprecessing axis (used through sxs)}
+}
+
+@article{Tenorio2026exceptionality,
+  author  = {Tenorio, Rodrigo and Gerosa, Davide},
+  title   = {{Exceptionality of exceptional gravitational-wave events}},
+  journal = {Phys. Rev. D},
+  volume  = {114},
+  pages   = {023058},
+  year    = {2026},
+  eprint  = {2601.02467},
+  archivePrefix = {arXiv},
+  primaryClass = {astro-ph.HE},
+  doi     = {10.1103/ptvx-bkfb},
+  usage   = {prescription for the population-informed observed value of an exceptional event (t08)}
+}
+
+@article{Cheung:2026pky,
+    usage = {prior qualitative statement that GW231123 is edge-on at merger, with the flexibility and detection-volume arguments (t12 novelty check)},
+    author = "Cheung, Mark Ho-Yeuk and Wadekar, Digvijay and Zaldarriaga, Matias and Venumadhav, Tejaswi and Roulet, Javier and Mehta, Ajit Kumar",
+    title = "{The diffraction-lensing interpretation of GW231123 with astrophysical priors}",
+    eprint = "2607.21834",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.CO",
+    month = "7",
+    year = "2026"
+}
+
+@article{LIGOScientific:2025rsn,
+    usage = {GW231123 discovery: inclination at f_ref across waveform models; prior art for the waveform dependence (t12)},
+    author = "Abac, A. G. and others",
+    collaboration = "LIGO Scientific, VIRGO, KAGRA",
+    title = "{GW231123: A Binary Black Hole Merger with Total Mass 190{\textendash}265 M$_{⊙}$}",
+    eprint = "2507.08219",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.HE",
+    reportNumber = "DCC: P2500026-v6, DCC: P2500026-v8",
+    doi = "10.3847/2041-8213/ae0c9c",
+    journal = "Astrophys. J. Lett.",
+    volume = "993",
+    number = "1",
+    pages = "L25",
+    year = "2025"
+}
+
+@article{Siegel:2025xgb,
+    usage = {ringdown suggestion of a viewing angle near the remnant equator for GW231123 (t12)},
+    author = "Siegel, Harrison and Khusid, Nicole M. and Isi, Maximiliano and Farr, Will M.",
+    title = "{GW231123 ringdown: Interpretation as multimodal Kerr signal}",
+    eprint = "2511.02691",
+    archivePrefix = "arXiv",
+    primaryClass = "gr-qc",
+    reportNumber = "LIGO document P2500629",
+    doi = "10.1103/v9xh-8nm3",
+    journal = "Phys. Rev. D",
+    volume = "114",
+    number = "2",
+    pages = "024050",
+    year = "2026"
+}
+
+@article{Bini:2026kwz,
+    usage = {model dependence of the GW231123 inclination at f_ref (t12)},
+    author = "Bini, Sophie and Kr{\'o}l, Krzysztof and Chatziioannou, Katerina and Isi, Maximiliano",
+    title = "{Impact of waveform systematics and Gaussian noise on the interpretation of GW231123}",
+    eprint = "2601.09678",
+    archivePrefix = "arXiv",
+    primaryClass = "gr-qc",
+    doi = "10.1103/gxjb-23lv",
+    journal = "Phys. Rev. D",
+    volume = "113",
+    number = "8",
+    pages = "083036",
+    year = "2026"
+}
+
+@article{Zhu:2023fnf,
+    usage = {closest method: radiation-axis angle at peak, NR only (t12)},
+    author = "Zhu, Hengrui and others",
+    title = "{Black hole spectroscopy for precessing binary black hole coalescences}",
+    eprint = "2312.08588",
+    archivePrefix = "arXiv",
+    primaryClass = "gr-qc",
+    doi = "10.1103/PhysRevD.111.064052",
+    journal = "Phys. Rev. D",
+    volume = "111",
+    number = "6",
+    pages = "064052",
+    year = "2025"
 }

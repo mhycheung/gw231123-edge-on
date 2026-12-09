@@ -1,0 +1,58 @@
+{
+ "bands": [
+  {
+   "band_deg": [
+    0.0,
+    11.536959032815489
+   ],
+   "reference_index": 11,
+   "mismatch_median": 0.07122277809027666,
+   "mismatch_q90": 0.25536280789659543,
+   "peak_whitened_median": 4.555043634646603
+  },
+  {
+   "band_deg": [
+    11.536959032815489,
+    23.578178478201835
+   ],
+   "reference_index": 49,
+   "mismatch_median": 0.08197148292601175,
+   "mismatch_q90": 0.137248181986025,
+   "peak_whitened_median": 6.889943301934874
+  },
+  {
+   "band_deg": [
+    23.578178478201835,
+    36.86989764584403
+   ],
+   "reference_index": 38,
+   "mismatch_median": 0.040427701183991305,
+   "mismatch_q90": 0.05817317468784239,
+   "peak_whitened_median": 10.20331540829914
+  },
+  {
+   "band_deg": [
+    36.86989764584403,
+    53.13010235415599
+   ],
+   "reference_index": 30,
+   "mismatch_median": 0.01989714834419576,
+   "mismatch_q90": 0.027429926396653363,
+   "peak_whitened_median": 13.518168784550717
+  },
+  {
+   "band_deg": [
+    53.13010235415599,
+    90.0
+   ],
+   "reference_index": 17,
+   "mismatch_median": 0.0036391918325086037,
+   "mismatch_q90": 0.007780779987213093,
+   "peak_whitened_median": 16.749170342943074
+  }
+ ],
+ "noise_unit": {
+  "H1": 20.57812897848788,
+  "L1": 21.272248208575665
+ }
+}

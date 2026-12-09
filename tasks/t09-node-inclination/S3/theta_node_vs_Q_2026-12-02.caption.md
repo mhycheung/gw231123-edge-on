@@ -1,0 +1,9 @@
+# $\theta_{\rm node}$ and $\theta_{\rm plane}$ against $\theta_Q$, sample by sample
+
+Question: the isotropic prior distributions of the quaternion edge-on angle $\theta_Q=\lvert\iota_Q(0)-90^\circ\rvert$ and the node angle $\theta_{\rm node}$ differ strongly ($P(<20^\circ)=0.33$ vs 0.06). Is that a bug, or does it follow from the definitions?
+
+Left and middle: each point is one sample of NRSur7dq4 (v1) at $t=0$; left the 5000 NRSur prior samples, middle the 18185 `C00:NRSur7dq4` posterior samples of GW231123. Horizontal axis $\theta_Q$ in degrees. Vertical axis, in degrees: blue $\theta_{\rm node}$, the angle between the line of sight $\hat N$ and the line through the two closest of the four zeros of $h$ on the sphere; orange $\theta_{\rm plane}$, the angle between $\hat N$ and the best-fit plane through the origin and the four zeros. Dashed line: equality.
+
+Right: cumulative fractions over the 5000 prior samples of $\theta_Q$ (green, hidden under orange), $\theta_{\rm plane}$ (orange) and $\theta_{\rm node}$ (blue), with the isotropic laws for the angle between a random direction and a fixed plane, $\sin\theta$ (dashed), and a fixed line, $1-\cos\theta$ (dotted).
+
+What to see: $\theta_{\rm plane}$ equals $\theta_Q$ to a median $0.5^\circ$ (correlation 0.998); the nodes reproduce the quaternion frame. $\theta_{\rm node}$ lies at or above the diagonal: the angle to a line inside a plane is never smaller than the angle to the plane, and it equals it only when $\hat N$ lies in the vertical plane through that line. It also depends on the azimuth of $\hat N$ within the node plane. The prior CDFs follow the two isotropic laws, so the different prior distributions come from the definitions, not from an error. Data: `data/t09-node-inclination/chunks/`; script `S3/scatter.py`; numbers `S3/scatter_stats_2026-12-02.json`.
